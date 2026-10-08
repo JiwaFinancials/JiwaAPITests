@@ -10,6 +10,7 @@ namespace JiwaAPITests
     {
         public static string Hostname;
         public static bool UseAPIKeyAuth;
+        public static int TimeoutSeconds;
         // APIKey is only used if UseAPIKeyAuth is true
         public static string APIKey;
         // Credentials below are only used if UseAPIKeyAuth is false
@@ -21,6 +22,7 @@ namespace JiwaAPITests
     {
         public string? Hostname { get; set; }
         public bool UseAPIKeyAuth { get; set; }
+        public int TimeoutSeconds { get; set; } = 300;
         // APIKey is only used if UseAPIKeyAuth is true
         public string? APIKey { get; set; }
         // Credentials below are only used if UseAPIKeyAuth is false

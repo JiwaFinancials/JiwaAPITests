@@ -33,7 +33,8 @@ namespace JiwaAPITests
                 ConfigDTO newConfig = new ConfigDTO();
                 newConfig.Hostname = "http://localhost";
                 newConfig.UseAPIKeyAuth = true;
-                newConfig.APIKey = "dOmYbQy_Oivw94cWd3wB7dszVf0ru6JGcI81qKJ04FA";
+                newConfig.TimeoutSeconds = 300;
+                newConfig.APIKey = "7wWZkMKk8BtFMbERoVKrkUVcmkf9WoUDmvKKzNBSuzE";
                 newConfig.Credentials_Username = "Admin";
                 newConfig.Credentials_Password = "password";
 
@@ -41,8 +42,11 @@ namespace JiwaAPITests
             }
 
             ConfigDTO config = System.IO.File.ReadAllText("config.json").FromJson<ConfigDTO>();
+            config.TimeoutSeconds = config.TimeoutSeconds > 0 ? config.TimeoutSeconds : 300;
+
             Configuration.Hostname = config.Hostname;
             Configuration.UseAPIKeyAuth = config.UseAPIKeyAuth;
+            Configuration.TimeoutSeconds = config.TimeoutSeconds;
             Configuration.APIKey = config.APIKey;
             Configuration.Credentials_Username = config.Credentials_Username;
             Configuration.Credentials_Password = config.Credentials_Password;
@@ -71,9 +75,9 @@ namespace JiwaAPITests
 
             Client = new ServiceStack.JsonApiClient(config.Hostname)
             {
-                ResponseFilter = res => LastHttpStatusCode = res.StatusCode,                
+                ResponseFilter = res => LastHttpStatusCode = res.StatusCode,
             };
-            
+
             ServiceStack.ClientConfig.SkipEmptyArrays = true;            
 
             if (Configuration.UseAPIKeyAuth)
@@ -88,7 +92,7 @@ namespace JiwaAPITests
 
         public void Auth(string APIKey)
         {            
-            Client.BearerToken = Configuration.APIKey;
+            Client.BearerToken = APIKey;
         }
 
         public async Task Auth(string username, string password)
