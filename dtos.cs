@@ -1,5 +1,5 @@
 /* Options:
-Date: 2026-08-10 14:36:29
+Date: 2026-12-08 14:24:13
 Version: 6.10
 Tip: To override a DTO option, remove "//" prefix before updating
 BaseUrl: http://localhost
@@ -56,6 +56,9 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.SalesQuotes;
 using JiwaFinancials.Jiwa.JiwaServiceModel.ServiceManager;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Staff.Timesheets;
 using JiwaFinancials.Jiwa.JiwaServiceModel.StockTransfers;
+using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Credits;
+using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Entities.Shipping;
+using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Tax;
 using JiwaFinancials.Jiwa.JiwaServiceModel.ToDos.Entities;
 using JiwaFinancials.Jiwa.JiwaServiceModel.ToDos;
@@ -66,10 +69,7 @@ using JiwaFinancials.Jiwa.JiwaServiceModel.WorkOrders;
 using JiwaFinancials.Jiwa.JiwaServiceModel.CustomFields;
 using JiwaFinancials.Jiwa.JiwaServiceModel.GeneralLedger.Configuration;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Startup.Diagnostics;
-using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Credits;
-using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Entities.Shipping;
 using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Shippings;
-using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns;
 using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Entities.Request;
 using JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Entities.Credit;
 using JiwaFinancials.Jiwa.JiwaServiceModel.Tables;
@@ -230,9 +230,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -267,9 +264,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -1608,9 +1602,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -1645,9 +1636,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -2085,9 +2073,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -2122,9 +2107,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -2948,27 +2930,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
     {
     }
 
-    public partial class CustomerWebPortalSettings
-    {
-        public virtual string SalesOrderReport { get; set; }
-        public virtual string SalesQuoteReport { get; set; }
-        public virtual string DebtorStatementReport { get; set; }
-        public virtual string PluginVersion { get; set; }
-        public virtual string DocketNumHeader { get; set; }
-        public virtual string IN_LogicalID { get; set; }
-        public virtual string IN_PhysicalID { get; set; }
-        public virtual string LogicalWarehouseDescription { get; set; }
-        public virtual string PhysicalWarehouseDescription { get; set; }
-    }
-
-    [Route("/CustomerWebPortal/Settings", "GET")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    public partial class CustomerWebPortalSettingsGETRequest
-        : IReturn<CustomerWebPortalSettings>
-    {
-    }
-
     public partial class DebtorBackOrder
     {
         public virtual string InvoiceID { get; set; }
@@ -3185,39 +3146,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
     }
 
-    [Route("/Debtors/ContactNames/{ContactNameID}/PasswordChange", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No debtor contact name with the ContactNameID provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password changed successfully", StatusCode = 204)]
-    public partial class DebtorContactNameChangePasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string ContactNameID { get; set; }
-        public virtual string ExistingPassword { get; set; }
-        public virtual string NewPassword { get; set; }
-    }
-
-    [Route("/CustomerWebPortal/Role", "GET")]
-    [ApiResponse(Description = "Read OK", StatusCode = 200)]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No role was found", StatusCode = 404)]
-    public partial class DebtorContactNameCustomerWebPortalRoleGETRequest
-        : IReturn<DebtorContactNameCustomerWebPortalRoleGETResponse>
-    {
-    }
-
-    public partial class DebtorContactNameCustomerWebPortalRoleGETResponse
-    {
-        public DebtorContactNameCustomerWebPortalRoleGETResponse()
-        {
-            Roles = new List<string> { };
-        }
-
-        public virtual List<string> Roles { get; set; }
-    }
-
     [Route("/Debtors/ContactNames/CustomFields/{SettingID}", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
@@ -3344,18 +3272,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual bool? LogonCodeChangedByUser { get; set; }
 
         public virtual string DebtorID { get; set; }
-    }
-
-    [Route("/Debtors/ContactNames/{ContactNameID}/PasswordReset", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No debtor contact name with the ContactNameID provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password reset request generated and emailed", StatusCode = 204)]
-    public partial class DebtorContactNameResetPasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string ContactNameID { get; set; }
-        public virtual string ResetURL { get; set; }
     }
 
     [Route("/Debtors/{DebtorID}/ContactNames", "GET")]
@@ -3514,18 +3430,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual byte[] RowHash { get; set; }
-    }
-
-    [Route("/Debtors/ContactNames/{Token}/TokenisedPasswordChange", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No debtor contact name with the ContactNameID provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password changed successfully", StatusCode = 204)]
-    public partial class DebtorContactNameTokenisedChangePasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string Token { get; set; }
-        public virtual string NewPassword { get; set; }
     }
 
     [Route("/Debtors/CustomFields", "GET")]
@@ -3745,9 +3649,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -3782,9 +3683,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -5085,9 +4983,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -5122,9 +5017,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -5491,9 +5383,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -5528,9 +5417,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -7543,9 +7429,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -7580,9 +7463,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -9233,9 +9113,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -9270,9 +9147,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -9930,9 +9804,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -9967,9 +9838,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -11095,9 +10963,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -11132,9 +10997,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -11956,9 +11818,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -11993,9 +11852,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -13139,9 +12995,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -13176,9 +13029,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -14321,6 +14171,17 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string InvoiceID { get; set; }
     }
 
+    [Route("/SalesQuotes/{QuoteHistoryID}/Accept", "POST")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No Sales Quote with the QuoteID provided was found", StatusCode = 404)]
+    public partial class SalesQuoteACCEPTRequest
+        : IReturn<SalesQuote>
+    {
+        public virtual string QuoteHistoryID { get; set; }
+    }
+
     [Route("/SalesQuotes/Cache/{QuoteID}", "DELETE")]
     [Route("/SalesQuotes/Cache/{QuoteID}", "DELETE")]
     public partial class SalesQuoteCACHEDELETERequest
@@ -14382,6 +14243,18 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string QuoteID { get; set; }
     }
 
+    [Route("/SalesQuotes/{QuoteHistoryID}/Decline", "POST")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No Sales Quote with the QuoteID provided was found", StatusCode = 404)]
+    public partial class SalesQuoteDECLINERequest
+        : IReturn<SalesQuote>
+    {
+        public virtual string QuoteHistoryID { get; set; }
+        public virtual string ReasonForDecline { get; set; }
+    }
+
     [Route("/SalesQuotes/{QuoteID}/Documents/{DocumentID}", "DELETE")]
     [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
@@ -14418,9 +14291,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -14455,9 +14325,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -16110,9 +15977,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -16148,9 +16012,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -16935,9 +16796,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -16972,9 +16830,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -17255,19 +17110,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
     {
     }
 
-    [Route("/Staff/{StaffID}/PasswordChange", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No staff member with the StaffID provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password changed successfully", StatusCode = 204)]
-    public partial class StaffChangePasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string StaffID { get; set; }
-        public virtual string ExistingPassword { get; set; }
-        public virtual string NewPassword { get; set; }
-    }
-
     [Route("/Staff/Department/Cache/{DepartmentID}", "DELETE")]
     [Route("/Staff/Department/Cache/{DepartmentID}", "DELETE")]
     public partial class StaffDepartmentCACHEDELETERequest
@@ -17435,18 +17277,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         public virtual string ManagerStaffID { get; set; }
         public virtual string ManagerStaffUserName { get; set; }
-    }
-
-    [Route("/Staff/{Username}/PasswordReset", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No staff member with the Username provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password reset request generated and emailed", StatusCode = 204)]
-    public partial class StaffResetPasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string Username { get; set; }
-        public virtual string ResetURL { get; set; }
     }
 
     [Route("/Staff/Timesheet/Cache/{TimesheetID}", "DELETE")]
@@ -17647,18 +17477,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string StaffUserName { get; set; }
     }
 
-    [Route("/Staff/{Token}/TokenisedPasswordChange", "POST")]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    [ApiResponse(Description = "No staff member with the StaffID provided was not found", StatusCode = 404)]
-    [ApiResponse(Description = "Password changed successfully", StatusCode = 204)]
-    public partial class StaffTokenisedChangePasswordPOSTRequest
-        : IReturnVoid
-    {
-        public virtual string Token { get; set; }
-        public virtual string NewPassword { get; set; }
-    }
-
     [Route("/Queries/StartupLog", "GET")]
     public partial class StartupLogEntryQuery
         : QueryData<StartupLogEntry>, IReturn<QueryResponse<StartupLogEntry>>
@@ -17775,7 +17593,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
     }
 
     [Route("/SupplierReturns/Credit/Activate/{CreditID}", "POST")]
-    [ApiResponse(Description = "Activated OK", StatusCode = 201)]
+    [ApiResponse(Description = "Activated OK", StatusCode = 204)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
     [ApiResponse(Description = "Not authorised", StatusCode = 403)]
     [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
@@ -17802,6 +17620,225 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual string[] ShipmentNos { get; set; }
     }
 
+    [Route("/SupplierReturns/Credit/CustomFields/{SettingID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No custom field with the SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditCustomFieldGETRequest
+        : IReturn<CustomField>
+    {
+        public virtual string SettingID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/CustomFields", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditCustomFieldsGETManyRequest
+        : IReturn<List<CustomField>>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/CustomFieldValues/{SettingID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit custom field value with the CreditID or SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditCustomFieldValueGETRequest
+        : IReturn<CustomFieldValue>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SettingID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/CustomFieldValues/{SettingID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit custom field value with the CreditID or SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditCustomFieldValuePATCHRequest
+        : CustomFieldValue, IReturn<CustomFieldValue>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/CustomFieldValues", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditCustomFieldValuesGETManyRequest
+        : IReturn<List<CustomFieldValue>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Documents/{DocumentID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document with the CreditID or DocumentID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentDELETERequest
+        : IReturnVoid
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string DocumentID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Documents/{DocumentID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document with the CreditID or DocumentID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentGETRequest
+        : IReturn<Document>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string DocumentID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Documents/{DocumentID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document with the CreditID or DocumentID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentPATCHRequest
+        : Document, IReturn<Document>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Documents", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentPOSTRequest
+        : Document, IReturn<Document>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Documents", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentsGETManyRequest
+        : IReturn<List<Document>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/DocumentTypes/{DocumentTypeID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document type with the DocumentTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentTypeDELETERequest
+        : IReturnVoid
+    {
+        public virtual string DocumentTypeID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/DocumentTypes/{DocumentTypeID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document type with the DocumentTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentTypeGETRequest
+        : IReturn<DocumentType>
+    {
+        public virtual string DocumentTypeID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/DocumentTypes/{DocumentTypeID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit document type with the DocumentTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDocumentTypePATCHRequest
+        : DocumentType, IReturn<DocumentType>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/DocumentTypes", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditDocumentTypePOSTRequest
+        : DocumentType, IReturn<DocumentType>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/DocumentTypes", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditDocumentTypesGETManyRequest
+        : IReturn<List<DocumentType>>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/ExchangeLines/{SupplierReturnCreditExchangeLineID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit exchange line with the CreditID or SupplierReturnCreditExchangeLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditExchangeLineDELETERequest
+        : IReturnVoid
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditExchangeLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/ExchangeLines/{SupplierReturnCreditExchangeLineID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit exchange line with the CreditID or SupplierReturnCreditExchangeLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditExchangeLineGETRequest
+        : IReturn<ExchangeLine>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditExchangeLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/ExchangeLines/{SupplierReturnCreditExchangeLineID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit exchange line with the CreditID or SupplierReturnCreditExchangeLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditExchangeLinePATCHRequest
+        : ExchangeLine, IReturn<ExchangeLine>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditExchangeLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/ExchangeLines", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditExchangeLinePOSTRequest
+        : ExchangeLine, IReturn<ExchangeLine>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/ExchangeLines", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditExchangeLinesGETManyRequest
+        : IReturn<List<ExchangeLine>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
     [Route("/SupplierReturns/Credit/{CreditID}", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
@@ -17811,6 +17848,248 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         : IReturn<Credit>
     {
         public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/Lines/CustomFields/{SettingID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line custom field with the SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineCustomFieldGETRequest
+        : IReturn<CustomField>
+    {
+        public virtual string SettingID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/Lines/CustomFields", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditLineCustomFieldsGETManyRequest
+        : IReturn<List<CustomField>>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}/CustomFieldValues/{SettingID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line custom field value with the CreditID, SupplierReturnCreditLineID or SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineCustomFieldValueGETRequest
+        : IReturn<CustomFieldValue>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+        public virtual string SettingID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}/CustomFieldValues/{SettingID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line custom field value with the CreditID, SupplierReturnCreditLineID or SettingID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineCustomFieldValuePATCHRequest
+        : CustomFieldValue, IReturn<CustomFieldValue>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}/CustomFieldValues", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line with the CreditID or SupplierReturnCreditLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineCustomFieldValuesGETManyRequest
+        : IReturn<List<CustomFieldValue>>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line with the CreditID or SupplierReturnCreditLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineDELETERequest
+        : IReturnVoid
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line with the CreditID or SupplierReturnCreditLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLineGETRequest
+        : IReturn<SupplierReturnCreditLine>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines/{SupplierReturnCreditLineID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit line with the CreditID or SupplierReturnCreditLineID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLinePATCHRequest
+        : SupplierReturnCreditLine, IReturn<SupplierReturnCreditLine>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLinePOSTRequest
+        : SupplierReturnCreditLine, IReturn<SupplierReturnCreditLine>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Lines", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditLinesGETManyRequest
+        : IReturn<List<SupplierReturnCreditLine>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Notes/{NoteID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note with the CreditID or NoteID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNoteDELETERequest
+        : IReturnVoid
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string NoteID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Notes/{NoteID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note with the CreditID or NoteID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNoteGETRequest
+        : IReturn<Note>
+    {
+        public virtual string CreditID { get; set; }
+        public virtual string NoteID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Notes/{NoteID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note with the CreditID or NoteID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNotePATCHRequest
+        : Note, IReturn<Note>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Notes", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNotePOSTRequest
+        : Note, IReturn<Note>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}/Notes", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNotesGETManyRequest
+        : IReturn<List<Note>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/NoteTypes/{NoteTypeID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note type with the NoteTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNoteTypeDELETERequest
+        : IReturnVoid
+    {
+        public virtual string NoteTypeID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/NoteTypes/{NoteTypeID}", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note type with the NoteTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNoteTypeGETRequest
+        : IReturn<NoteType>
+    {
+        public virtual string NoteTypeID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/NoteTypes/{NoteTypeID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit note type with the NoteTypeID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditNoteTypePATCHRequest
+        : NoteType, IReturn<NoteType>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/NoteTypes", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditNoteTypePOSTRequest
+        : NoteType, IReturn<NoteType>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/NoteTypes", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditNoteTypesGETManyRequest
+        : IReturn<List<NoteType>>
+    {
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}", "PATCH")]
+    [ApiResponse(Description = "Updated OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditPATCHRequest
+        : Credit, IReturn<Credit>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit", "POST")]
+    [ApiResponse(Description = "Created OK", StatusCode = 201)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SupplierReturnCreditPOSTRequest
+        : Credit, IReturn<Credit>
+    {
     }
 
     [Route("/SupplierReturns/Shipping/{ShippingID}", "GET")]
@@ -18000,9 +18279,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -18037,9 +18313,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -18353,9 +18626,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -18390,9 +18660,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -19739,9 +20006,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
 
         [IgnoreDataMember]
-        public virtual string FileID { get; set; }
-
-        [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
 
         [IgnoreDataMember]
@@ -19776,9 +20040,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
 
         [IgnoreDataMember]
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-
-        [IgnoreDataMember]
-        public virtual string FileID { get; set; }
 
         [IgnoreDataMember]
         public virtual string FullPhysicalFileName { get; set; }
@@ -22427,10 +22688,10 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Documents
 
         public virtual string DocumentID { get; set; }
         public virtual DocumentType DocumentType { get; set; }
-        public virtual string FileID { get; set; }
         public virtual string PhysicalFileName { get; set; }
         public virtual string FullPhysicalFileName { get; set; }
         public virtual string Description { get; set; }
+        public virtual string ContentType { get; set; }
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
         public virtual string LastModifiedByStaffID { get; set; }
         public virtual string LastModifiedByStaffUsername { get; set; }
@@ -26509,9 +26770,10 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Credits
             Documents = new List<Document> { };
             Notes = new List<Note> { };
             CustomFieldValues = new List<CustomFieldValue> { };
-            Lines = new List<Line> { };
+            Lines = new List<SupplierReturnCreditLine> { };
             Shippings = new List<ShippingEntity> { };
             PurchaseOrders = new List<PurchaseOrder> { };
+            ExchangeLines = new List<ExchangeLine> { };
         }
 
         public virtual string RecID { get; set; }
@@ -26528,9 +26790,10 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Credits
         public virtual List<Document> Documents { get; set; }
         public virtual List<Note> Notes { get; set; }
         public virtual List<CustomFieldValue> CustomFieldValues { get; set; }
-        public virtual List<Line> Lines { get; set; }
+        public virtual List<SupplierReturnCreditLine> Lines { get; set; }
         public virtual List<ShippingEntity> Shippings { get; set; }
         public virtual List<PurchaseOrder> PurchaseOrders { get; set; }
+        public virtual List<ExchangeLine> ExchangeLines { get; set; }
         public enum CreditStatuses
         {
             Open,
@@ -26540,16 +26803,30 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.SupplierReturns.Credits
 
     }
 
-    public partial class Line
+    public partial class ExchangeLine
     {
-        public Line()
+        public virtual string SupplierReturnCreditExchangeLineID { get; set; }
+        public virtual string InventoryID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
+        public virtual decimal? Quantity { get; set; }
+        public virtual string Remark { get; set; }
+        public virtual decimal? UnitCreditValue { get; set; }
+        public virtual decimal? TotalCreditValue { get; set; }
+        public virtual decimal? FXUnitCreditValue { get; set; }
+        public virtual decimal? FXTotalCreditValue { get; set; }
+        public virtual decimal? FXRate { get; set; }
+    }
+
+    public partial class SupplierReturnCreditLine
+    {
+        public SupplierReturnCreditLine()
         {
             RowHash = new byte[] { };
             CustomFieldValues = new List<CustomFieldValue> { };
             LineDetails = new List<InventorySOHLineDetail> { };
         }
 
-        public virtual string RecID { get; set; }
+        public virtual string SupplierReturnCreditLineID { get; set; }
         public virtual int? ItemNo { get; set; }
         public virtual DateTimeOffset? LastSavedDateTime { get; set; }
         public virtual byte[] RowHash { get; set; }
@@ -26879,6 +27156,82 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
         public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
         public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class AI_UploadedFile
+    {
+        public AI_UploadedFile()
+        {
+            Content = new byte[] { };
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.AI_Message))]
+        [Required]
+        public virtual Guid AI_Message_RecID { get; set; }
+
+        [Required]
+        public virtual string FileName { get; set; }
+
+        [Required]
+        public virtual string MimeType { get; set; }
+
+        [Required]
+        public virtual byte[] Content { get; set; }
+
+        public virtual long? SizeBytes { get; set; }
+        [Required]
+        public virtual DateTimeOffset CreatedDateTime { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class AI_UploadedFileQuery
+        : QueryDb<AI_UploadedFile>, IReturn<QueryResponse<AI_UploadedFile>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? AI_Message_RecID { get; set; }
+        public virtual Guid[] AI_Message_RecIDIn { get; set; }
+        public virtual string FileName { get; set; }
+        public virtual string FileNameStartsWith { get; set; }
+        public virtual string FileNameEndsWith { get; set; }
+        public virtual string FileNameContains { get; set; }
+        public virtual string FileNameLike { get; set; }
+        public virtual string[] FileNameBetween { get; set; }
+        public virtual string[] FileNameIn { get; set; }
+        public virtual string MimeType { get; set; }
+        public virtual string MimeTypeStartsWith { get; set; }
+        public virtual string MimeTypeEndsWith { get; set; }
+        public virtual string MimeTypeContains { get; set; }
+        public virtual string MimeTypeLike { get; set; }
+        public virtual string[] MimeTypeBetween { get; set; }
+        public virtual string[] MimeTypeIn { get; set; }
+        public virtual byte[] Content { get; set; }
+        public virtual long? SizeBytes { get; set; }
+        public virtual long? SizeBytesGreaterThanOrEqualTo { get; set; }
+        public virtual long? SizeBytesGreaterThan { get; set; }
+        public virtual long? SizeBytesLessThan { get; set; }
+        public virtual long? SizeBytesLessThanOrEqualTo { get; set; }
+        public virtual long? SizeBytesNotEqualTo { get; set; }
+        public virtual long?[] SizeBytesBetween { get; set; }
+        public virtual long?[] SizeBytesIn { get; set; }
+        public virtual DateTimeOffset? CreatedDateTime { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] CreatedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] CreatedDateTimeIn { get; set; }
         public virtual byte[] RowHash { get; set; }
     }
 
@@ -27704,6 +28057,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual byte[] RowHash { get; set; }
 
         public virtual string ABAFormatProvider { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankAccount_Balance
@@ -28032,6 +28386,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -28090,6 +28446,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankAccountNotes
@@ -28298,6 +28661,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string ABAFormatProviderLike { get; set; }
         public virtual string[] ABAFormatProviderBetween { get; set; }
         public virtual string[] ABAFormatProviderIn { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankPayment
@@ -28581,6 +28945,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -28639,6 +29005,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankPaymentLine
@@ -29752,6 +30125,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string Legacy_CR_BatchTranLines_ReceiptLineID { get; set; }
         public virtual string Legacy_GL_Sets_GLSetID { get; set; }
         public virtual string Legacy_CR_BatchTrans_ReceiptID { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankReceiptCustomSetting
@@ -29989,6 +30363,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -30047,6 +30423,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankReceiptLine
@@ -30094,6 +30477,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual bool InferCurrencyRate { get; set; }
 
         public virtual Guid? ImportTransactionHash { get; set; }
+        public virtual bool? ExpandDispersals { get; set; }
     }
 
     public partial class BA_BankReceiptLineBankTransfer
@@ -30898,6 +31282,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual bool? InferCurrencyRate { get; set; }
         public virtual Guid? ImportTransactionHash { get; set; }
         public virtual Guid?[] ImportTransactionHashIn { get; set; }
+        public virtual bool? ExpandDispersals { get; set; }
     }
 
     public partial class BA_BankReceiptNotes
@@ -31096,6 +31481,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string Legacy_CR_BatchTrans_ReceiptIDLike { get; set; }
         public virtual string[] Legacy_CR_BatchTrans_ReceiptIDBetween { get; set; }
         public virtual string[] Legacy_CR_BatchTrans_ReceiptIDIn { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankTransaction
@@ -31656,6 +32042,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -31724,6 +32112,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_BatchProductionNotes
@@ -32171,6 +32566,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -32239,6 +32636,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_InputCustomFields
@@ -34532,6 +34936,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -34600,6 +35006,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_WorkOrderInputCustomFields
@@ -38258,6 +38671,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -38326,6 +38741,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CN_Group
@@ -39611,6 +40033,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -39679,6 +40103,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CR_BatchTransNotes
@@ -42032,6 +42463,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -42100,6 +42533,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CR_ForwardCover
@@ -48452,6 +48892,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -48520,6 +48962,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class DB_EDIMain
@@ -50383,6 +50832,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -50451,6 +50902,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class EM_Main
@@ -50653,6 +51111,349 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string AttachmentNameLike { get; set; }
         public virtual string[] AttachmentNameBetween { get; set; }
         public virtual string[] AttachmentNameIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_Event
+    {
+        public EV_Event()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual string EventNo { get; set; }
+
+        [Required]
+        public virtual string Title { get; set; }
+
+        public virtual string Summary { get; set; }
+        public virtual string Reference { get; set; }
+        [Required]
+        public virtual int SessionDurationInMinutes { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EV_EventAttendeeFilter))]
+        public virtual Guid? EV_EventAttendeeFilter_RecID { get; set; }
+
+        public virtual int? MaxAttendees { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool IsCancelled { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff))]
+        public virtual string Organiser_HR_Staff_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string InvitationEmailTemplate_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string SessionCancelledEmailTemplate_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_Event_Session
+    {
+        public EV_Event_Session()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EV_Event))]
+        [Required]
+        public virtual Guid EV_Event_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset StartDateTime { get; set; }
+
+        public virtual string SessionEmailContent { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool IsCancelled { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_Event_Session_Attendee
+    {
+        public EV_Event_Session_Attendee()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual Guid EV_Event_Session_RecID { get; set; }
+
+        [Required]
+        public virtual string DB_ContactName_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset SessionRegistrationDateTime { get; set; }
+
+        public virtual string ConfirmationEmail_RecID { get; set; }
+        public virtual string CancellationEmail_RecID { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_Event_Session_AttendeeQuery
+        : QueryDb<EV_Event_Session_Attendee>, IReturn<QueryResponse<EV_Event_Session_Attendee>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? EV_Event_Session_RecID { get; set; }
+        public virtual Guid[] EV_Event_Session_RecIDIn { get; set; }
+        public virtual string DB_ContactName_RecID { get; set; }
+        public virtual string DB_ContactName_RecIDStartsWith { get; set; }
+        public virtual string DB_ContactName_RecIDEndsWith { get; set; }
+        public virtual string DB_ContactName_RecIDContains { get; set; }
+        public virtual string DB_ContactName_RecIDLike { get; set; }
+        public virtual string[] DB_ContactName_RecIDBetween { get; set; }
+        public virtual string[] DB_ContactName_RecIDIn { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTime { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] SessionRegistrationDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] SessionRegistrationDateTimeIn { get; set; }
+        public virtual string ConfirmationEmail_RecID { get; set; }
+        public virtual string ConfirmationEmail_RecIDStartsWith { get; set; }
+        public virtual string ConfirmationEmail_RecIDEndsWith { get; set; }
+        public virtual string ConfirmationEmail_RecIDContains { get; set; }
+        public virtual string ConfirmationEmail_RecIDLike { get; set; }
+        public virtual string[] ConfirmationEmail_RecIDBetween { get; set; }
+        public virtual string[] ConfirmationEmail_RecIDIn { get; set; }
+        public virtual string CancellationEmail_RecID { get; set; }
+        public virtual string CancellationEmail_RecIDStartsWith { get; set; }
+        public virtual string CancellationEmail_RecIDEndsWith { get; set; }
+        public virtual string CancellationEmail_RecIDContains { get; set; }
+        public virtual string CancellationEmail_RecIDLike { get; set; }
+        public virtual string[] CancellationEmail_RecIDBetween { get; set; }
+        public virtual string[] CancellationEmail_RecIDIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_Event_SessionQuery
+        : QueryDb<EV_Event_Session>, IReturn<QueryResponse<EV_Event_Session>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? EV_Event_RecID { get; set; }
+        public virtual Guid[] EV_Event_RecIDIn { get; set; }
+        public virtual DateTimeOffset? StartDateTime { get; set; }
+        public virtual DateTimeOffset? StartDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? StartDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? StartDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? StartDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? StartDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] StartDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] StartDateTimeIn { get; set; }
+        public virtual string SessionEmailContent { get; set; }
+        public virtual string SessionEmailContentStartsWith { get; set; }
+        public virtual string SessionEmailContentEndsWith { get; set; }
+        public virtual string SessionEmailContentContains { get; set; }
+        public virtual string SessionEmailContentLike { get; set; }
+        public virtual string[] SessionEmailContentBetween { get; set; }
+        public virtual string[] SessionEmailContentIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual bool? IsCancelled { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_EventAttendeeFilter
+    {
+        public EV_EventAttendeeFilter()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual string FilterName { get; set; }
+
+        public virtual string FilterDescription { get; set; }
+        public virtual string QueryText { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual int ItemNo { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_EventAttendeeFilterQuery
+        : QueryDb<EV_EventAttendeeFilter>, IReturn<QueryResponse<EV_EventAttendeeFilter>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string FilterName { get; set; }
+        public virtual string FilterNameStartsWith { get; set; }
+        public virtual string FilterNameEndsWith { get; set; }
+        public virtual string FilterNameContains { get; set; }
+        public virtual string FilterNameLike { get; set; }
+        public virtual string[] FilterNameBetween { get; set; }
+        public virtual string[] FilterNameIn { get; set; }
+        public virtual string FilterDescription { get; set; }
+        public virtual string FilterDescriptionStartsWith { get; set; }
+        public virtual string FilterDescriptionEndsWith { get; set; }
+        public virtual string FilterDescriptionContains { get; set; }
+        public virtual string FilterDescriptionLike { get; set; }
+        public virtual string[] FilterDescriptionBetween { get; set; }
+        public virtual string[] FilterDescriptionIn { get; set; }
+        public virtual string QueryText { get; set; }
+        public virtual string QueryTextStartsWith { get; set; }
+        public virtual string QueryTextEndsWith { get; set; }
+        public virtual string QueryTextContains { get; set; }
+        public virtual string QueryTextLike { get; set; }
+        public virtual string[] QueryTextBetween { get; set; }
+        public virtual string[] QueryTextIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual int? ItemNo { get; set; }
+        public virtual int? ItemNoGreaterThanOrEqualTo { get; set; }
+        public virtual int? ItemNoGreaterThan { get; set; }
+        public virtual int? ItemNoLessThan { get; set; }
+        public virtual int? ItemNoLessThanOrEqualTo { get; set; }
+        public virtual int? ItemNoNotEqualTo { get; set; }
+        public virtual int[] ItemNoBetween { get; set; }
+        public virtual int[] ItemNoIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_EventQuery
+        : QueryDb<EV_Event>, IReturn<QueryResponse<EV_Event>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string EventNo { get; set; }
+        public virtual string EventNoStartsWith { get; set; }
+        public virtual string EventNoEndsWith { get; set; }
+        public virtual string EventNoContains { get; set; }
+        public virtual string EventNoLike { get; set; }
+        public virtual string[] EventNoBetween { get; set; }
+        public virtual string[] EventNoIn { get; set; }
+        public virtual string Title { get; set; }
+        public virtual string TitleStartsWith { get; set; }
+        public virtual string TitleEndsWith { get; set; }
+        public virtual string TitleContains { get; set; }
+        public virtual string TitleLike { get; set; }
+        public virtual string[] TitleBetween { get; set; }
+        public virtual string[] TitleIn { get; set; }
+        public virtual string Summary { get; set; }
+        public virtual string SummaryStartsWith { get; set; }
+        public virtual string SummaryEndsWith { get; set; }
+        public virtual string SummaryContains { get; set; }
+        public virtual string SummaryLike { get; set; }
+        public virtual string[] SummaryBetween { get; set; }
+        public virtual string[] SummaryIn { get; set; }
+        public virtual string Reference { get; set; }
+        public virtual string ReferenceStartsWith { get; set; }
+        public virtual string ReferenceEndsWith { get; set; }
+        public virtual string ReferenceContains { get; set; }
+        public virtual string ReferenceLike { get; set; }
+        public virtual string[] ReferenceBetween { get; set; }
+        public virtual string[] ReferenceIn { get; set; }
+        public virtual int? SessionDurationInMinutes { get; set; }
+        public virtual int? SessionDurationInMinutesGreaterThanOrEqualTo { get; set; }
+        public virtual int? SessionDurationInMinutesGreaterThan { get; set; }
+        public virtual int? SessionDurationInMinutesLessThan { get; set; }
+        public virtual int? SessionDurationInMinutesLessThanOrEqualTo { get; set; }
+        public virtual int? SessionDurationInMinutesNotEqualTo { get; set; }
+        public virtual int[] SessionDurationInMinutesBetween { get; set; }
+        public virtual int[] SessionDurationInMinutesIn { get; set; }
+        public virtual Guid? EV_EventAttendeeFilter_RecID { get; set; }
+        public virtual Guid?[] EV_EventAttendeeFilter_RecIDIn { get; set; }
+        public virtual int? MaxAttendees { get; set; }
+        public virtual int? MaxAttendeesGreaterThanOrEqualTo { get; set; }
+        public virtual int? MaxAttendeesGreaterThan { get; set; }
+        public virtual int? MaxAttendeesLessThan { get; set; }
+        public virtual int? MaxAttendeesLessThanOrEqualTo { get; set; }
+        public virtual int? MaxAttendeesNotEqualTo { get; set; }
+        public virtual int?[] MaxAttendeesBetween { get; set; }
+        public virtual int?[] MaxAttendeesIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual bool? IsCancelled { get; set; }
+        public virtual string Organiser_HR_Staff_RecID { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDStartsWith { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDEndsWith { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDContains { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDLike { get; set; }
+        public virtual string[] Organiser_HR_Staff_RecIDBetween { get; set; }
+        public virtual string[] Organiser_HR_Staff_RecIDIn { get; set; }
+        public virtual string InvitationEmailTemplate_RecID { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDContains { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] InvitationEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] InvitationEmailTemplate_RecIDIn { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecID { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDContains { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] SessionAttendanceConfirmationEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] SessionAttendanceConfirmationEmailTemplate_RecIDIn { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecID { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDContains { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] SessionCancelledEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] SessionCancelledEmailTemplate_RecIDIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
         public virtual byte[] RowHash { get; set; }
     }
 
@@ -53828,6 +54629,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -53896,6 +54699,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class GL_Ledger
@@ -53941,6 +54751,17 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual bool? UseStaffCode { get; set; }
         public virtual string Details { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_Inwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_Outwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_AdjustmentsInwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_AdjustmentsOutwards { get; set; }
     }
 
     public partial class GL_LedgerCustomSettings
@@ -54259,6 +55080,34 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string[] DetailsBetween { get; set; }
         public virtual string[] DetailsIn { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        public virtual string TX_Main_TaxID_Inwards { get; set; }
+        public virtual string TX_Main_TaxID_InwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_InwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_InwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_InwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_InwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_InwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_Outwards { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_OutwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_OutwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwards { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsInwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsInwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwards { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsOutwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsOutwardsIn { get; set; }
     }
 
     public partial class GL_Movement
@@ -56253,6 +57102,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -56321,6 +57172,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class HR_Notes
@@ -57236,6 +58094,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -57299,6 +58159,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class HR_TimesheetLine
@@ -63456,6 +64323,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -63524,6 +64393,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_Duty
@@ -63749,6 +64625,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string WebStore_Image_src { get; set; }
         public virtual string WebStore_Image_name { get; set; }
         public virtual string WebStore_Image_altText { get; set; }
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -63847,6 +64724,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string WebStore_Image_altTextLike { get; set; }
         public virtual string[] WebStore_Image_altTextBetween { get; set; }
         public virtual string[] WebStore_Image_altTextIn { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_Logical
@@ -67779,6 +68663,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -67847,6 +68733,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_StockTakeLineCustomFields
@@ -69310,6 +70203,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -69378,6 +70273,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_TransferLineCustomField
@@ -72412,6 +73314,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -72480,6 +73384,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class JB_EstimateCashBookLines
@@ -75093,6 +76004,135 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual byte[] RowHash { get; set; }
     }
 
+    public partial class Peppol_ApiLog
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string CorrelationId { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset RequestDate { get; set; }
+
+        [Required]
+        public virtual string Method { get; set; }
+
+        [Required]
+        public virtual string Url { get; set; }
+
+        public virtual string RequestHeaders { get; set; }
+        public virtual string RequestBody { get; set; }
+        public virtual DateTimeOffset? ResponseDate { get; set; }
+        public virtual int? StatusCode { get; set; }
+        public virtual long? DurationMs { get; set; }
+        public virtual string ResponseHeaders { get; set; }
+        public virtual string ResponseBody { get; set; }
+        public virtual string ExceptionText { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class Peppol_ApiLogQuery
+        : QueryDb<Peppol_ApiLog>, IReturn<QueryResponse<Peppol_ApiLog>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string CorrelationId { get; set; }
+        public virtual string CorrelationIdStartsWith { get; set; }
+        public virtual string CorrelationIdEndsWith { get; set; }
+        public virtual string CorrelationIdContains { get; set; }
+        public virtual string CorrelationIdLike { get; set; }
+        public virtual string[] CorrelationIdBetween { get; set; }
+        public virtual string[] CorrelationIdIn { get; set; }
+        public virtual DateTimeOffset? RequestDate { get; set; }
+        public virtual DateTimeOffset? RequestDateGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? RequestDateGreaterThan { get; set; }
+        public virtual DateTimeOffset? RequestDateLessThan { get; set; }
+        public virtual DateTimeOffset? RequestDateLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? RequestDateNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] RequestDateBetween { get; set; }
+        public virtual DateTimeOffset[] RequestDateIn { get; set; }
+        public virtual string Method { get; set; }
+        public virtual string MethodStartsWith { get; set; }
+        public virtual string MethodEndsWith { get; set; }
+        public virtual string MethodContains { get; set; }
+        public virtual string MethodLike { get; set; }
+        public virtual string[] MethodBetween { get; set; }
+        public virtual string[] MethodIn { get; set; }
+        public virtual string Url { get; set; }
+        public virtual string UrlStartsWith { get; set; }
+        public virtual string UrlEndsWith { get; set; }
+        public virtual string UrlContains { get; set; }
+        public virtual string UrlLike { get; set; }
+        public virtual string[] UrlBetween { get; set; }
+        public virtual string[] UrlIn { get; set; }
+        public virtual string RequestHeaders { get; set; }
+        public virtual string RequestHeadersStartsWith { get; set; }
+        public virtual string RequestHeadersEndsWith { get; set; }
+        public virtual string RequestHeadersContains { get; set; }
+        public virtual string RequestHeadersLike { get; set; }
+        public virtual string[] RequestHeadersBetween { get; set; }
+        public virtual string[] RequestHeadersIn { get; set; }
+        public virtual string RequestBody { get; set; }
+        public virtual string RequestBodyStartsWith { get; set; }
+        public virtual string RequestBodyEndsWith { get; set; }
+        public virtual string RequestBodyContains { get; set; }
+        public virtual string RequestBodyLike { get; set; }
+        public virtual string[] RequestBodyBetween { get; set; }
+        public virtual string[] RequestBodyIn { get; set; }
+        public virtual DateTimeOffset? ResponseDate { get; set; }
+        public virtual DateTimeOffset? ResponseDateGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? ResponseDateGreaterThan { get; set; }
+        public virtual DateTimeOffset? ResponseDateLessThan { get; set; }
+        public virtual DateTimeOffset? ResponseDateLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? ResponseDateNotEqualTo { get; set; }
+        public virtual DateTimeOffset?[] ResponseDateBetween { get; set; }
+        public virtual DateTimeOffset?[] ResponseDateIn { get; set; }
+        public virtual int? StatusCode { get; set; }
+        public virtual int? StatusCodeGreaterThanOrEqualTo { get; set; }
+        public virtual int? StatusCodeGreaterThan { get; set; }
+        public virtual int? StatusCodeLessThan { get; set; }
+        public virtual int? StatusCodeLessThanOrEqualTo { get; set; }
+        public virtual int? StatusCodeNotEqualTo { get; set; }
+        public virtual int?[] StatusCodeBetween { get; set; }
+        public virtual int?[] StatusCodeIn { get; set; }
+        public virtual long? DurationMs { get; set; }
+        public virtual long? DurationMsGreaterThanOrEqualTo { get; set; }
+        public virtual long? DurationMsGreaterThan { get; set; }
+        public virtual long? DurationMsLessThan { get; set; }
+        public virtual long? DurationMsLessThanOrEqualTo { get; set; }
+        public virtual long? DurationMsNotEqualTo { get; set; }
+        public virtual long?[] DurationMsBetween { get; set; }
+        public virtual long?[] DurationMsIn { get; set; }
+        public virtual string ResponseHeaders { get; set; }
+        public virtual string ResponseHeadersStartsWith { get; set; }
+        public virtual string ResponseHeadersEndsWith { get; set; }
+        public virtual string ResponseHeadersContains { get; set; }
+        public virtual string ResponseHeadersLike { get; set; }
+        public virtual string[] ResponseHeadersBetween { get; set; }
+        public virtual string[] ResponseHeadersIn { get; set; }
+        public virtual string ResponseBody { get; set; }
+        public virtual string ResponseBodyStartsWith { get; set; }
+        public virtual string ResponseBodyEndsWith { get; set; }
+        public virtual string ResponseBodyContains { get; set; }
+        public virtual string ResponseBodyLike { get; set; }
+        public virtual string[] ResponseBodyBetween { get; set; }
+        public virtual string[] ResponseBodyIn { get; set; }
+        public virtual string ExceptionText { get; set; }
+        public virtual string ExceptionTextStartsWith { get; set; }
+        public virtual string ExceptionTextEndsWith { get; set; }
+        public virtual string ExceptionTextContains { get; set; }
+        public virtual string ExceptionTextLike { get; set; }
+        public virtual string[] ExceptionTextBetween { get; set; }
+        public virtual string[] ExceptionTextIn { get; set; }
+    }
+
     public partial class PI_CustomSettings
     {
         [Required]
@@ -75285,6 +76325,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -75353,6 +76395,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class PI_LineCustomFields
@@ -77025,6 +78074,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -77100,6 +78151,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class PO_EmailLog
@@ -79258,6 +80316,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -79326,6 +80386,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class QO_EmailLog
@@ -81213,6 +82280,9 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual bool? DefaultOpportunityReason { get; set; }
         [Required]
         public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool VisibleInCustomerPortal { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -81268,6 +82338,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string[] NoteIn { get; set; }
         public virtual bool? DefaultOpportunityReason { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        public virtual bool? VisibleInCustomerPortal { get; set; }
     }
 
     public partial class QO_PrintLog
@@ -81505,6 +82576,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -81573,6 +82646,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_CreditExchangeLineDetails
@@ -82380,9 +83460,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         [Required]
         public virtual string RecID { get; set; }
 
-        [Required]
         public virtual string CreditNo { get; set; }
-
         public virtual string Reference { get; set; }
         [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.IN_Logical))]
         [Required]
@@ -82563,6 +83641,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
     }
 
+    [Route("/Queries/RA_CreditMain", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
     [ApiResponse(Description = "Not authorised", StatusCode = 403)]
@@ -82752,98 +83831,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual byte[] RowHash { get; set; }
     }
 
-    public partial class RA_Documents
-    {
-        public RA_Documents()
-        {
-            RowHash = new byte[] { };
-        }
-
-        [Required]
-        public virtual string RecID { get; set; }
-
-        public virtual string FileID { get; set; }
-        public virtual string ParentID { get; set; }
-        public virtual string Remark { get; set; }
-        public virtual string UserName { get; set; }
-        [Required]
-        public virtual DateTimeOffset LastSavedDateTime { get; set; }
-
-        public virtual string DocTypeID { get; set; }
-        [Required]
-        public virtual short ParentType { get; set; }
-
-        [Required]
-        public virtual byte[] RowHash { get; set; }
-    }
-
-    [ApiResponse(Description = "Read OK", StatusCode = 200)]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    public partial class RA_DocumentsQuery
-        : QueryDb<RA_Documents>, IReturn<QueryResponse<RA_Documents>>
-    {
-        public virtual string RecID { get; set; }
-        public virtual string RecIDStartsWith { get; set; }
-        public virtual string RecIDEndsWith { get; set; }
-        public virtual string RecIDContains { get; set; }
-        public virtual string RecIDLike { get; set; }
-        public virtual string[] RecIDBetween { get; set; }
-        public virtual string[] RecIDIn { get; set; }
-        public virtual string FileID { get; set; }
-        public virtual string FileIDStartsWith { get; set; }
-        public virtual string FileIDEndsWith { get; set; }
-        public virtual string FileIDContains { get; set; }
-        public virtual string FileIDLike { get; set; }
-        public virtual string[] FileIDBetween { get; set; }
-        public virtual string[] FileIDIn { get; set; }
-        public virtual string ParentID { get; set; }
-        public virtual string ParentIDStartsWith { get; set; }
-        public virtual string ParentIDEndsWith { get; set; }
-        public virtual string ParentIDContains { get; set; }
-        public virtual string ParentIDLike { get; set; }
-        public virtual string[] ParentIDBetween { get; set; }
-        public virtual string[] ParentIDIn { get; set; }
-        public virtual string Remark { get; set; }
-        public virtual string RemarkStartsWith { get; set; }
-        public virtual string RemarkEndsWith { get; set; }
-        public virtual string RemarkContains { get; set; }
-        public virtual string RemarkLike { get; set; }
-        public virtual string[] RemarkBetween { get; set; }
-        public virtual string[] RemarkIn { get; set; }
-        public virtual string UserName { get; set; }
-        public virtual string UserNameStartsWith { get; set; }
-        public virtual string UserNameEndsWith { get; set; }
-        public virtual string UserNameContains { get; set; }
-        public virtual string UserNameLike { get; set; }
-        public virtual string[] UserNameBetween { get; set; }
-        public virtual string[] UserNameIn { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
-        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
-        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
-        public virtual string DocTypeID { get; set; }
-        public virtual string DocTypeIDStartsWith { get; set; }
-        public virtual string DocTypeIDEndsWith { get; set; }
-        public virtual string DocTypeIDContains { get; set; }
-        public virtual string DocTypeIDLike { get; set; }
-        public virtual string[] DocTypeIDBetween { get; set; }
-        public virtual string[] DocTypeIDIn { get; set; }
-        public virtual short? ParentType { get; set; }
-        public virtual short? ParentTypeGreaterThanOrEqualTo { get; set; }
-        public virtual short? ParentTypeGreaterThan { get; set; }
-        public virtual short? ParentTypeLessThan { get; set; }
-        public virtual short? ParentTypeLessThanOrEqualTo { get; set; }
-        public virtual short? ParentTypeNotEqualTo { get; set; }
-        public virtual short[] ParentTypeBetween { get; set; }
-        public virtual short[] ParentTypeIn { get; set; }
-        public virtual byte[] RowHash { get; set; }
-    }
-
     public partial class RA_RequestDocuments
     {
         public RA_RequestDocuments()
@@ -82877,6 +83864,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -82945,6 +83934,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_RequestIn
@@ -84133,6 +85129,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -84201,6 +85199,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_ShipIn
@@ -85396,6 +86401,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -85464,6 +86471,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RE_LineCustomFields
@@ -87106,6 +88120,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -87174,6 +88190,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SH_BookInLineCustomFields
@@ -89860,6 +90883,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -89928,6 +90953,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SH_Voti
@@ -91234,6 +92266,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -91302,6 +92336,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SM_EmailLog
@@ -94899,6 +95940,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -94967,6 +96010,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SO_EDIMain
@@ -96037,6 +97087,237 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual decimal? FXCartage2TaxAmount { get; set; }
         public virtual decimal? FXCartage3TaxAmount { get; set; }
         public virtual decimal? FXAmountPaid { get; set; }
+    }
+
+    public partial class SO_History_Peppol_Document_Status
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string messageUuid { get; set; }
+
+        [Required]
+        public virtual string InvoiceHistoryID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditCreated { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditModified { get; set; }
+
+        public virtual string sender { get; set; }
+        public virtual string recipient { get; set; }
+        public virtual string accountNo { get; set; }
+        public virtual string client { get; set; }
+        public virtual string messageStatusName { get; set; }
+        public virtual string direction { get; set; }
+        public virtual string deliveryType { get; set; }
+        public virtual string documentCategoryName { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SO_History_Peppol_Document_StatusQuery
+        : QueryDb<SO_History_Peppol_Document_Status>, IReturn<QueryResponse<SO_History_Peppol_Document_Status>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string messageUuid { get; set; }
+        public virtual string messageUuidStartsWith { get; set; }
+        public virtual string messageUuidEndsWith { get; set; }
+        public virtual string messageUuidContains { get; set; }
+        public virtual string messageUuidLike { get; set; }
+        public virtual string[] messageUuidBetween { get; set; }
+        public virtual string[] messageUuidIn { get; set; }
+        public virtual string InvoiceHistoryID { get; set; }
+        public virtual string InvoiceHistoryIDStartsWith { get; set; }
+        public virtual string InvoiceHistoryIDEndsWith { get; set; }
+        public virtual string InvoiceHistoryIDContains { get; set; }
+        public virtual string InvoiceHistoryIDLike { get; set; }
+        public virtual string[] InvoiceHistoryIDBetween { get; set; }
+        public virtual string[] InvoiceHistoryIDIn { get; set; }
+        public virtual DateTimeOffset? auditCreated { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditCreatedBetween { get; set; }
+        public virtual DateTimeOffset[] auditCreatedIn { get; set; }
+        public virtual DateTimeOffset? auditModified { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditModifiedBetween { get; set; }
+        public virtual DateTimeOffset[] auditModifiedIn { get; set; }
+        public virtual string sender { get; set; }
+        public virtual string senderStartsWith { get; set; }
+        public virtual string senderEndsWith { get; set; }
+        public virtual string senderContains { get; set; }
+        public virtual string senderLike { get; set; }
+        public virtual string[] senderBetween { get; set; }
+        public virtual string[] senderIn { get; set; }
+        public virtual string recipient { get; set; }
+        public virtual string recipientStartsWith { get; set; }
+        public virtual string recipientEndsWith { get; set; }
+        public virtual string recipientContains { get; set; }
+        public virtual string recipientLike { get; set; }
+        public virtual string[] recipientBetween { get; set; }
+        public virtual string[] recipientIn { get; set; }
+        public virtual string accountNo { get; set; }
+        public virtual string accountNoStartsWith { get; set; }
+        public virtual string accountNoEndsWith { get; set; }
+        public virtual string accountNoContains { get; set; }
+        public virtual string accountNoLike { get; set; }
+        public virtual string[] accountNoBetween { get; set; }
+        public virtual string[] accountNoIn { get; set; }
+        public virtual string client { get; set; }
+        public virtual string clientStartsWith { get; set; }
+        public virtual string clientEndsWith { get; set; }
+        public virtual string clientContains { get; set; }
+        public virtual string clientLike { get; set; }
+        public virtual string[] clientBetween { get; set; }
+        public virtual string[] clientIn { get; set; }
+        public virtual string messageStatusName { get; set; }
+        public virtual string messageStatusNameStartsWith { get; set; }
+        public virtual string messageStatusNameEndsWith { get; set; }
+        public virtual string messageStatusNameContains { get; set; }
+        public virtual string messageStatusNameLike { get; set; }
+        public virtual string[] messageStatusNameBetween { get; set; }
+        public virtual string[] messageStatusNameIn { get; set; }
+        public virtual string direction { get; set; }
+        public virtual string directionStartsWith { get; set; }
+        public virtual string directionEndsWith { get; set; }
+        public virtual string directionContains { get; set; }
+        public virtual string directionLike { get; set; }
+        public virtual string[] directionBetween { get; set; }
+        public virtual string[] directionIn { get; set; }
+        public virtual string deliveryType { get; set; }
+        public virtual string deliveryTypeStartsWith { get; set; }
+        public virtual string deliveryTypeEndsWith { get; set; }
+        public virtual string deliveryTypeContains { get; set; }
+        public virtual string deliveryTypeLike { get; set; }
+        public virtual string[] deliveryTypeBetween { get; set; }
+        public virtual string[] deliveryTypeIn { get; set; }
+        public virtual string documentCategoryName { get; set; }
+        public virtual string documentCategoryNameStartsWith { get; set; }
+        public virtual string documentCategoryNameEndsWith { get; set; }
+        public virtual string documentCategoryNameContains { get; set; }
+        public virtual string documentCategoryNameLike { get; set; }
+        public virtual string[] documentCategoryNameBetween { get; set; }
+        public virtual string[] documentCategoryNameIn { get; set; }
+    }
+
+    public partial class SO_History_Peppol_Invoice_Send_ValidationError
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string messageUuid { get; set; }
+
+        [Required]
+        public virtual string InvoiceHistoryID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditCreated { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditModified { get; set; }
+
+        public virtual string code { get; set; }
+        public virtual string description { get; set; }
+        public virtual int? validation_message_id { get; set; }
+        public virtual string location { get; set; }
+        public virtual string severity { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SO_History_Peppol_Invoice_Send_ValidationErrorQuery
+        : QueryDb<SO_History_Peppol_Invoice_Send_ValidationError>, IReturn<QueryResponse<SO_History_Peppol_Invoice_Send_ValidationError>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string messageUuid { get; set; }
+        public virtual string messageUuidStartsWith { get; set; }
+        public virtual string messageUuidEndsWith { get; set; }
+        public virtual string messageUuidContains { get; set; }
+        public virtual string messageUuidLike { get; set; }
+        public virtual string[] messageUuidBetween { get; set; }
+        public virtual string[] messageUuidIn { get; set; }
+        public virtual string InvoiceHistoryID { get; set; }
+        public virtual string InvoiceHistoryIDStartsWith { get; set; }
+        public virtual string InvoiceHistoryIDEndsWith { get; set; }
+        public virtual string InvoiceHistoryIDContains { get; set; }
+        public virtual string InvoiceHistoryIDLike { get; set; }
+        public virtual string[] InvoiceHistoryIDBetween { get; set; }
+        public virtual string[] InvoiceHistoryIDIn { get; set; }
+        public virtual DateTimeOffset? auditCreated { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditCreatedBetween { get; set; }
+        public virtual DateTimeOffset[] auditCreatedIn { get; set; }
+        public virtual DateTimeOffset? auditModified { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditModifiedBetween { get; set; }
+        public virtual DateTimeOffset[] auditModifiedIn { get; set; }
+        public virtual string code { get; set; }
+        public virtual string codeStartsWith { get; set; }
+        public virtual string codeEndsWith { get; set; }
+        public virtual string codeContains { get; set; }
+        public virtual string codeLike { get; set; }
+        public virtual string[] codeBetween { get; set; }
+        public virtual string[] codeIn { get; set; }
+        public virtual string description { get; set; }
+        public virtual string descriptionStartsWith { get; set; }
+        public virtual string descriptionEndsWith { get; set; }
+        public virtual string descriptionContains { get; set; }
+        public virtual string descriptionLike { get; set; }
+        public virtual string[] descriptionBetween { get; set; }
+        public virtual string[] descriptionIn { get; set; }
+        public virtual int? validation_message_id { get; set; }
+        public virtual int? validation_message_idGreaterThanOrEqualTo { get; set; }
+        public virtual int? validation_message_idGreaterThan { get; set; }
+        public virtual int? validation_message_idLessThan { get; set; }
+        public virtual int? validation_message_idLessThanOrEqualTo { get; set; }
+        public virtual int? validation_message_idNotEqualTo { get; set; }
+        public virtual int?[] validation_message_idBetween { get; set; }
+        public virtual int?[] validation_message_idIn { get; set; }
+        public virtual string location { get; set; }
+        public virtual string locationStartsWith { get; set; }
+        public virtual string locationEndsWith { get; set; }
+        public virtual string locationContains { get; set; }
+        public virtual string locationLike { get; set; }
+        public virtual string[] locationBetween { get; set; }
+        public virtual string[] locationIn { get; set; }
+        public virtual string severity { get; set; }
+        public virtual string severityStartsWith { get; set; }
+        public virtual string severityEndsWith { get; set; }
+        public virtual string severityContains { get; set; }
+        public virtual string severityLike { get; set; }
+        public virtual string[] severityBetween { get; set; }
+        public virtual string[] severityIn { get; set; }
     }
 
     public partial class SO_HistoryCarrier
@@ -101650,6 +102931,103 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string[] DTOIn { get; set; }
     }
 
+    public partial class SY_CreditorImportSavedMappings
+    {
+        public SY_CreditorImportSavedMappings()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.SY_CreditorImportSavedMappingSets))]
+        [Required]
+        public virtual Guid SY_CreditorImportSavedMappingSets_RecID { get; set; }
+
+        public virtual string SourceColumnName { get; set; }
+        [Required]
+        public virtual string DestinationProperty { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class SY_CreditorImportSavedMappingSets
+    {
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff))]
+        [Required]
+        public virtual string HR_Staff_RecID { get; set; }
+
+        [Required]
+        public virtual string Name { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_CreditorImportSavedMappingSetsQuery
+        : QueryDb<SY_CreditorImportSavedMappingSets>, IReturn<QueryResponse<SY_CreditorImportSavedMappingSets>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual string HR_Staff_RecID { get; set; }
+        public virtual string HR_Staff_RecIDStartsWith { get; set; }
+        public virtual string HR_Staff_RecIDEndsWith { get; set; }
+        public virtual string HR_Staff_RecIDContains { get; set; }
+        public virtual string HR_Staff_RecIDLike { get; set; }
+        public virtual string[] HR_Staff_RecIDBetween { get; set; }
+        public virtual string[] HR_Staff_RecIDIn { get; set; }
+        public virtual string Name { get; set; }
+        public virtual string NameStartsWith { get; set; }
+        public virtual string NameEndsWith { get; set; }
+        public virtual string NameContains { get; set; }
+        public virtual string NameLike { get; set; }
+        public virtual string[] NameBetween { get; set; }
+        public virtual string[] NameIn { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_CreditorImportSavedMappingsQuery
+        : QueryDb<SY_CreditorImportSavedMappings>, IReturn<QueryResponse<SY_CreditorImportSavedMappings>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? SY_CreditorImportSavedMappingSets_RecID { get; set; }
+        public virtual Guid[] SY_CreditorImportSavedMappingSets_RecIDIn { get; set; }
+        public virtual string SourceColumnName { get; set; }
+        public virtual string SourceColumnNameStartsWith { get; set; }
+        public virtual string SourceColumnNameEndsWith { get; set; }
+        public virtual string SourceColumnNameContains { get; set; }
+        public virtual string SourceColumnNameLike { get; set; }
+        public virtual string[] SourceColumnNameBetween { get; set; }
+        public virtual string[] SourceColumnNameIn { get; set; }
+        public virtual string DestinationProperty { get; set; }
+        public virtual string DestinationPropertyStartsWith { get; set; }
+        public virtual string DestinationPropertyEndsWith { get; set; }
+        public virtual string DestinationPropertyContains { get; set; }
+        public virtual string DestinationPropertyLike { get; set; }
+        public virtual string[] DestinationPropertyBetween { get; set; }
+        public virtual string[] DestinationPropertyIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
     public partial class SY_Custom_MaintenanceForm_Tabs
     {
         public SY_Custom_MaintenanceForm_Tabs()
@@ -104365,6 +105743,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -104428,6 +105808,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SY_PluginEmbeddedReference
@@ -105758,6 +107145,81 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string ContentsLike { get; set; }
         public virtual string[] ContentsBetween { get; set; }
         public virtual string[] ContentsIn { get; set; }
+    }
+
+    public partial class SY_SearchFilter
+    {
+        public SY_SearchFilter()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        public virtual string QuerySetName { get; set; }
+        [Required]
+        public virtual string Name { get; set; }
+
+        [Required]
+        public virtual string FilterText { get; set; }
+
+        [Required]
+        public virtual int ItemNo { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_SearchFilterQuery
+        : QueryDb<SY_SearchFilter>, IReturn<QueryResponse<SY_SearchFilter>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string QuerySetName { get; set; }
+        public virtual string QuerySetNameStartsWith { get; set; }
+        public virtual string QuerySetNameEndsWith { get; set; }
+        public virtual string QuerySetNameContains { get; set; }
+        public virtual string QuerySetNameLike { get; set; }
+        public virtual string[] QuerySetNameBetween { get; set; }
+        public virtual string[] QuerySetNameIn { get; set; }
+        public virtual string Name { get; set; }
+        public virtual string NameStartsWith { get; set; }
+        public virtual string NameEndsWith { get; set; }
+        public virtual string NameContains { get; set; }
+        public virtual string NameLike { get; set; }
+        public virtual string[] NameBetween { get; set; }
+        public virtual string[] NameIn { get; set; }
+        public virtual string FilterText { get; set; }
+        public virtual string FilterTextStartsWith { get; set; }
+        public virtual string FilterTextEndsWith { get; set; }
+        public virtual string FilterTextContains { get; set; }
+        public virtual string FilterTextLike { get; set; }
+        public virtual string[] FilterTextBetween { get; set; }
+        public virtual string[] FilterTextIn { get; set; }
+        public virtual int? ItemNo { get; set; }
+        public virtual int? ItemNoGreaterThanOrEqualTo { get; set; }
+        public virtual int? ItemNoGreaterThan { get; set; }
+        public virtual int? ItemNoLessThan { get; set; }
+        public virtual int? ItemNoLessThanOrEqualTo { get; set; }
+        public virtual int? ItemNoNotEqualTo { get; set; }
+        public virtual int[] ItemNoBetween { get; set; }
+        public virtual int[] ItemNoIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
     }
 
     public partial class SY_SearchItem
@@ -107792,6 +109254,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -107860,6 +109324,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class TD_Main
@@ -116306,20 +117777,14 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string CreditorAccountNo { get; set; }
         public virtual string CreditorName { get; set; }
         public virtual string CreditorClassification { get; set; }
-        [Required]
         public virtual string ReceiptLineID { get; set; }
-
-        [Required]
-        public virtual int LineNumber { get; set; }
-
+        public virtual int? LineNumber { get; set; }
         public virtual string LineReference { get; set; }
         public virtual string Remark { get; set; }
         public virtual string RemitNo { get; set; }
         public virtual DateTime? LineReceiptDate { get; set; }
         public virtual DateTime? DueDate { get; set; }
-        [Required]
-        public virtual DateTimeOffset LineLastModifiedDate { get; set; }
-
+        public virtual DateTimeOffset? LineLastModifiedDate { get; set; }
         public virtual string LedgerID { get; set; }
         public virtual string LedgerAccountNo { get; set; }
         public virtual string LedgerDescription { get; set; }
@@ -116469,8 +117934,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int? LineNumberLessThan { get; set; }
         public virtual int? LineNumberLessThanOrEqualTo { get; set; }
         public virtual int? LineNumberNotEqualTo { get; set; }
-        public virtual int[] LineNumberBetween { get; set; }
-        public virtual int[] LineNumberIn { get; set; }
+        public virtual int?[] LineNumberBetween { get; set; }
+        public virtual int?[] LineNumberIn { get; set; }
         public virtual string LineReference { get; set; }
         public virtual string LineReferenceStartsWith { get; set; }
         public virtual string LineReferenceEndsWith { get; set; }
@@ -116514,8 +117979,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual DateTimeOffset? LineLastModifiedDateLessThan { get; set; }
         public virtual DateTimeOffset? LineLastModifiedDateLessThanOrEqualTo { get; set; }
         public virtual DateTimeOffset? LineLastModifiedDateNotEqualTo { get; set; }
-        public virtual DateTimeOffset[] LineLastModifiedDateBetween { get; set; }
-        public virtual DateTimeOffset[] LineLastModifiedDateIn { get; set; }
+        public virtual DateTimeOffset?[] LineLastModifiedDateBetween { get; set; }
+        public virtual DateTimeOffset?[] LineLastModifiedDateIn { get; set; }
         public virtual string LedgerID { get; set; }
         public virtual string LedgerIDStartsWith { get; set; }
         public virtual string LedgerIDEndsWith { get; set; }
@@ -116783,7 +118248,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual decimal? SupplierTotalInc { get; set; }
     }
 
-    [Route("/Queries/v_Jiwa_CreditorPurchases ", "GET")]
+    [Route("/Queries/v_Jiwa_CreditorPurchases", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
     [ApiResponse(Description = "Not authorised", StatusCode = 403)]
@@ -117753,7 +119218,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string DebtorID { get; set; }
     }
 
-    [Route("/Queries/ContactNameMultiples", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
     [ApiResponse(Description = "Not authorised", StatusCode = 403)]
@@ -121161,6 +122625,214 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual bool WebEnabled { get; set; }
+    }
+
+    public partial class v_Jiwa_Inventory_Item_List_No_SOH
+    {
+        public v_Jiwa_Inventory_Item_List_No_SOH()
+        {
+            Picture = new byte[] { };
+        }
+
+        [Required]
+        public virtual string InventoryID { get; set; }
+
+        [Required]
+        public virtual string PartNo { get; set; }
+
+        public virtual string Description { get; set; }
+        public virtual byte[] Picture { get; set; }
+        [Required]
+        public virtual string InventoryClassificationID { get; set; }
+
+        public virtual string ClassificationDescription { get; set; }
+        [Required]
+        public virtual string Category1ID { get; set; }
+
+        public virtual string Category1Description { get; set; }
+        [Required]
+        public virtual string Category2ID { get; set; }
+
+        public virtual string Category2Description { get; set; }
+        [Required]
+        public virtual string Category3ID { get; set; }
+
+        public virtual string Category3Description { get; set; }
+        [Required]
+        public virtual string Category4ID { get; set; }
+
+        public virtual string Category4Description { get; set; }
+        [Required]
+        public virtual string Category5ID { get; set; }
+
+        public virtual string Category5Description { get; set; }
+        public virtual decimal? SellPrice { get; set; }
+        public virtual decimal? RRPPrice { get; set; }
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual short? QuantityDecimalPlaces { get; set; }
+        [Required]
+        public virtual short Status { get; set; }
+
+        [Required]
+        public virtual bool WebEnabled { get; set; }
+    }
+
+    [Route("/Queries/InventoryItemListNoSOH", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class v_Jiwa_Inventory_Item_List_No_SOHQuery
+        : QueryDb<v_Jiwa_Inventory_Item_List_No_SOH>, IReturn<QueryResponse<v_Jiwa_Inventory_Item_List_No_SOH>>
+    {
+        public virtual string InventoryID { get; set; }
+        public virtual string InventoryIDStartsWith { get; set; }
+        public virtual string InventoryIDEndsWith { get; set; }
+        public virtual string InventoryIDContains { get; set; }
+        public virtual string InventoryIDLike { get; set; }
+        public virtual string[] InventoryIDBetween { get; set; }
+        public virtual string[] InventoryIDIn { get; set; }
+        public virtual string PartNo { get; set; }
+        public virtual string PartNoStartsWith { get; set; }
+        public virtual string PartNoEndsWith { get; set; }
+        public virtual string PartNoContains { get; set; }
+        public virtual string PartNoLike { get; set; }
+        public virtual string[] PartNoBetween { get; set; }
+        public virtual string[] PartNoIn { get; set; }
+        public virtual string Description { get; set; }
+        public virtual string DescriptionStartsWith { get; set; }
+        public virtual string DescriptionEndsWith { get; set; }
+        public virtual string DescriptionContains { get; set; }
+        public virtual string DescriptionLike { get; set; }
+        public virtual string[] DescriptionBetween { get; set; }
+        public virtual string[] DescriptionIn { get; set; }
+        public virtual byte[] Picture { get; set; }
+        public virtual string InventoryClassificationID { get; set; }
+        public virtual string InventoryClassificationIDStartsWith { get; set; }
+        public virtual string InventoryClassificationIDEndsWith { get; set; }
+        public virtual string InventoryClassificationIDContains { get; set; }
+        public virtual string InventoryClassificationIDLike { get; set; }
+        public virtual string[] InventoryClassificationIDBetween { get; set; }
+        public virtual string[] InventoryClassificationIDIn { get; set; }
+        public virtual string ClassificationDescription { get; set; }
+        public virtual string ClassificationDescriptionStartsWith { get; set; }
+        public virtual string ClassificationDescriptionEndsWith { get; set; }
+        public virtual string ClassificationDescriptionContains { get; set; }
+        public virtual string ClassificationDescriptionLike { get; set; }
+        public virtual string[] ClassificationDescriptionBetween { get; set; }
+        public virtual string[] ClassificationDescriptionIn { get; set; }
+        public virtual string Category1ID { get; set; }
+        public virtual string Category1IDStartsWith { get; set; }
+        public virtual string Category1IDEndsWith { get; set; }
+        public virtual string Category1IDContains { get; set; }
+        public virtual string Category1IDLike { get; set; }
+        public virtual string[] Category1IDBetween { get; set; }
+        public virtual string[] Category1IDIn { get; set; }
+        public virtual string Category1Description { get; set; }
+        public virtual string Category1DescriptionStartsWith { get; set; }
+        public virtual string Category1DescriptionEndsWith { get; set; }
+        public virtual string Category1DescriptionContains { get; set; }
+        public virtual string Category1DescriptionLike { get; set; }
+        public virtual string[] Category1DescriptionBetween { get; set; }
+        public virtual string[] Category1DescriptionIn { get; set; }
+        public virtual string Category2ID { get; set; }
+        public virtual string Category2IDStartsWith { get; set; }
+        public virtual string Category2IDEndsWith { get; set; }
+        public virtual string Category2IDContains { get; set; }
+        public virtual string Category2IDLike { get; set; }
+        public virtual string[] Category2IDBetween { get; set; }
+        public virtual string[] Category2IDIn { get; set; }
+        public virtual string Category2Description { get; set; }
+        public virtual string Category2DescriptionStartsWith { get; set; }
+        public virtual string Category2DescriptionEndsWith { get; set; }
+        public virtual string Category2DescriptionContains { get; set; }
+        public virtual string Category2DescriptionLike { get; set; }
+        public virtual string[] Category2DescriptionBetween { get; set; }
+        public virtual string[] Category2DescriptionIn { get; set; }
+        public virtual string Category3ID { get; set; }
+        public virtual string Category3IDStartsWith { get; set; }
+        public virtual string Category3IDEndsWith { get; set; }
+        public virtual string Category3IDContains { get; set; }
+        public virtual string Category3IDLike { get; set; }
+        public virtual string[] Category3IDBetween { get; set; }
+        public virtual string[] Category3IDIn { get; set; }
+        public virtual string Category3Description { get; set; }
+        public virtual string Category3DescriptionStartsWith { get; set; }
+        public virtual string Category3DescriptionEndsWith { get; set; }
+        public virtual string Category3DescriptionContains { get; set; }
+        public virtual string Category3DescriptionLike { get; set; }
+        public virtual string[] Category3DescriptionBetween { get; set; }
+        public virtual string[] Category3DescriptionIn { get; set; }
+        public virtual string Category4ID { get; set; }
+        public virtual string Category4IDStartsWith { get; set; }
+        public virtual string Category4IDEndsWith { get; set; }
+        public virtual string Category4IDContains { get; set; }
+        public virtual string Category4IDLike { get; set; }
+        public virtual string[] Category4IDBetween { get; set; }
+        public virtual string[] Category4IDIn { get; set; }
+        public virtual string Category4Description { get; set; }
+        public virtual string Category4DescriptionStartsWith { get; set; }
+        public virtual string Category4DescriptionEndsWith { get; set; }
+        public virtual string Category4DescriptionContains { get; set; }
+        public virtual string Category4DescriptionLike { get; set; }
+        public virtual string[] Category4DescriptionBetween { get; set; }
+        public virtual string[] Category4DescriptionIn { get; set; }
+        public virtual string Category5ID { get; set; }
+        public virtual string Category5IDStartsWith { get; set; }
+        public virtual string Category5IDEndsWith { get; set; }
+        public virtual string Category5IDContains { get; set; }
+        public virtual string Category5IDLike { get; set; }
+        public virtual string[] Category5IDBetween { get; set; }
+        public virtual string[] Category5IDIn { get; set; }
+        public virtual string Category5Description { get; set; }
+        public virtual string Category5DescriptionStartsWith { get; set; }
+        public virtual string Category5DescriptionEndsWith { get; set; }
+        public virtual string Category5DescriptionContains { get; set; }
+        public virtual string Category5DescriptionLike { get; set; }
+        public virtual string[] Category5DescriptionBetween { get; set; }
+        public virtual string[] Category5DescriptionIn { get; set; }
+        public virtual decimal? SellPrice { get; set; }
+        public virtual decimal? SellPriceGreaterThanOrEqualTo { get; set; }
+        public virtual decimal? SellPriceGreaterThan { get; set; }
+        public virtual decimal? SellPriceLessThan { get; set; }
+        public virtual decimal? SellPriceLessThanOrEqualTo { get; set; }
+        public virtual decimal? SellPriceNotEqualTo { get; set; }
+        public virtual decimal?[] SellPriceBetween { get; set; }
+        public virtual decimal?[] SellPriceIn { get; set; }
+        public virtual decimal? RRPPrice { get; set; }
+        public virtual decimal? RRPPriceGreaterThanOrEqualTo { get; set; }
+        public virtual decimal? RRPPriceGreaterThan { get; set; }
+        public virtual decimal? RRPPriceLessThan { get; set; }
+        public virtual decimal? RRPPriceLessThanOrEqualTo { get; set; }
+        public virtual decimal? RRPPriceNotEqualTo { get; set; }
+        public virtual decimal?[] RRPPriceBetween { get; set; }
+        public virtual decimal?[] RRPPriceIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual short? QuantityDecimalPlaces { get; set; }
+        public virtual short? QuantityDecimalPlacesGreaterThanOrEqualTo { get; set; }
+        public virtual short? QuantityDecimalPlacesGreaterThan { get; set; }
+        public virtual short? QuantityDecimalPlacesLessThan { get; set; }
+        public virtual short? QuantityDecimalPlacesLessThanOrEqualTo { get; set; }
+        public virtual short? QuantityDecimalPlacesNotEqualTo { get; set; }
+        public virtual short?[] QuantityDecimalPlacesBetween { get; set; }
+        public virtual short?[] QuantityDecimalPlacesIn { get; set; }
+        public virtual short? Status { get; set; }
+        public virtual short? StatusGreaterThanOrEqualTo { get; set; }
+        public virtual short? StatusGreaterThan { get; set; }
+        public virtual short? StatusLessThan { get; set; }
+        public virtual short? StatusLessThanOrEqualTo { get; set; }
+        public virtual short? StatusNotEqualTo { get; set; }
+        public virtual short[] StatusBetween { get; set; }
+        public virtual short[] StatusIn { get; set; }
+        public virtual bool? WebEnabled { get; set; }
     }
 
     [Route("/Queries/InventoryItemList", "GET")]
@@ -127152,6 +128824,12 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual string CurrencyShortName { get; set; }
         public virtual string CurrencyName { get; set; }
         public virtual short? DecimalPlaces { get; set; }
+        public virtual byte? OpportunityStatus { get; set; }
+        [Required]
+        public virtual string OpportunityStatusReason { get; set; }
+
+        [Required]
+        public virtual bool VisibleInCustomerPortal { get; set; }
     }
 
     [Route("/Queries/SalesQuoteList", "GET")]
@@ -127607,6 +129285,22 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual short? DecimalPlacesNotEqualTo { get; set; }
         public virtual short?[] DecimalPlacesBetween { get; set; }
         public virtual short?[] DecimalPlacesIn { get; set; }
+        public virtual byte? OpportunityStatus { get; set; }
+        public virtual byte? OpportunityStatusGreaterThanOrEqualTo { get; set; }
+        public virtual byte? OpportunityStatusGreaterThan { get; set; }
+        public virtual byte? OpportunityStatusLessThan { get; set; }
+        public virtual byte? OpportunityStatusLessThanOrEqualTo { get; set; }
+        public virtual byte? OpportunityStatusNotEqualTo { get; set; }
+        public virtual byte?[] OpportunityStatusBetween { get; set; }
+        public virtual byte?[] OpportunityStatusIn { get; set; }
+        public virtual string OpportunityStatusReason { get; set; }
+        public virtual string OpportunityStatusReasonStartsWith { get; set; }
+        public virtual string OpportunityStatusReasonEndsWith { get; set; }
+        public virtual string OpportunityStatusReasonContains { get; set; }
+        public virtual string OpportunityStatusReasonLike { get; set; }
+        public virtual string[] OpportunityStatusReasonBetween { get; set; }
+        public virtual string[] OpportunityStatusReasonIn { get; set; }
+        public virtual bool? VisibleInCustomerPortal { get; set; }
     }
 
     public partial class v_Jiwa_UnprocessedQuantityByBin
@@ -130502,6 +132196,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -130570,6 +132266,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class WH_TransferInLineCustomSetting
@@ -131314,6 +133017,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -131382,6 +133087,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class WH_TransferOutLineCustomSetting
@@ -131842,6 +133554,82 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
         public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
         public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class AI_UploadedFileOR
+    {
+        public AI_UploadedFileOR()
+        {
+            Content = new byte[] { };
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.AI_Message))]
+        [Required]
+        public virtual Guid AI_Message_RecID { get; set; }
+
+        [Required]
+        public virtual string FileName { get; set; }
+
+        [Required]
+        public virtual string MimeType { get; set; }
+
+        [Required]
+        public virtual byte[] Content { get; set; }
+
+        public virtual long? SizeBytes { get; set; }
+        [Required]
+        public virtual DateTimeOffset CreatedDateTime { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class AI_UploadedFileORQuery
+        : QueryDb<AI_UploadedFileOR>, IReturn<QueryResponse<AI_UploadedFileOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? AI_Message_RecID { get; set; }
+        public virtual Guid[] AI_Message_RecIDIn { get; set; }
+        public virtual string FileName { get; set; }
+        public virtual string FileNameStartsWith { get; set; }
+        public virtual string FileNameEndsWith { get; set; }
+        public virtual string FileNameContains { get; set; }
+        public virtual string FileNameLike { get; set; }
+        public virtual string[] FileNameBetween { get; set; }
+        public virtual string[] FileNameIn { get; set; }
+        public virtual string MimeType { get; set; }
+        public virtual string MimeTypeStartsWith { get; set; }
+        public virtual string MimeTypeEndsWith { get; set; }
+        public virtual string MimeTypeContains { get; set; }
+        public virtual string MimeTypeLike { get; set; }
+        public virtual string[] MimeTypeBetween { get; set; }
+        public virtual string[] MimeTypeIn { get; set; }
+        public virtual byte[] Content { get; set; }
+        public virtual long? SizeBytes { get; set; }
+        public virtual long? SizeBytesGreaterThanOrEqualTo { get; set; }
+        public virtual long? SizeBytesGreaterThan { get; set; }
+        public virtual long? SizeBytesLessThan { get; set; }
+        public virtual long? SizeBytesLessThanOrEqualTo { get; set; }
+        public virtual long? SizeBytesNotEqualTo { get; set; }
+        public virtual long?[] SizeBytesBetween { get; set; }
+        public virtual long?[] SizeBytesIn { get; set; }
+        public virtual DateTimeOffset? CreatedDateTime { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? CreatedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] CreatedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] CreatedDateTimeIn { get; set; }
         public virtual byte[] RowHash { get; set; }
     }
 
@@ -132945,6 +134733,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -133003,6 +134793,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankAccountNotesOR
@@ -133141,6 +134938,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual byte[] RowHash { get; set; }
 
         public virtual string ABAFormatProvider { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -133261,6 +135059,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string ABAFormatProviderLike { get; set; }
         public virtual string[] ABAFormatProviderBetween { get; set; }
         public virtual string[] ABAFormatProviderIn { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankPaymentCreditorRemittanceCreditAllocationOR
@@ -133498,6 +135297,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -133556,6 +135357,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankPaymentLineBankTransferOR
@@ -134907,6 +136715,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -134965,6 +136775,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BA_BankReceiptLineBankTransferOR
@@ -135571,6 +137388,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual bool InferCurrencyRate { get; set; }
 
         public virtual Guid? ImportTransactionHash { get; set; }
+        public virtual bool? ExpandDispersals { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -135676,6 +137494,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual bool? InferCurrencyRate { get; set; }
         public virtual Guid? ImportTransactionHash { get; set; }
         public virtual Guid?[] ImportTransactionHashIn { get; set; }
+        public virtual bool? ExpandDispersals { get; set; }
     }
 
     public partial class BA_BankReceiptLineOtherOR
@@ -135944,6 +137763,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string Legacy_CR_BatchTranLines_ReceiptLineID { get; set; }
         public virtual string Legacy_GL_Sets_GLSetID { get; set; }
         public virtual string Legacy_CR_BatchTrans_ReceiptID { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -136059,6 +137879,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string Legacy_CR_BatchTrans_ReceiptIDLike { get; set; }
         public virtual string[] Legacy_CR_BatchTrans_ReceiptIDBetween { get; set; }
         public virtual string[] Legacy_CR_BatchTrans_ReceiptIDIn { get; set; }
+        public virtual bool? Subtotal { get; set; }
     }
 
     public partial class BA_BankTransactionClassificationExpressionNodeOR
@@ -136580,6 +138401,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -136648,6 +138471,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_BatchProductionNotesOR
@@ -137134,6 +138964,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -137202,6 +139034,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_InputCustomFieldsOR
@@ -139424,6 +141263,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -139492,6 +141333,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class BM_WorkOrderInputCustomFieldsOR
@@ -143221,6 +145069,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -143289,6 +145139,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CN_GroupLinkOR
@@ -144544,6 +146401,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -144612,6 +146471,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CR_BatchTransNotesOR
@@ -146995,6 +148861,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -147063,6 +148931,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class CR_ForwardCoverNotesOR
@@ -153415,6 +155290,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -153483,6 +155360,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class DB_EDIMainOR
@@ -155346,6 +157230,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -155414,6 +157300,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class EM_MainOR
@@ -155615,6 +157508,349 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string AttachmentNameLike { get; set; }
         public virtual string[] AttachmentNameBetween { get; set; }
         public virtual string[] AttachmentNameIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_Event_Session_AttendeeOR
+    {
+        public EV_Event_Session_AttendeeOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual Guid EV_Event_Session_RecID { get; set; }
+
+        [Required]
+        public virtual string DB_ContactName_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset SessionRegistrationDateTime { get; set; }
+
+        public virtual string ConfirmationEmail_RecID { get; set; }
+        public virtual string CancellationEmail_RecID { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_Event_Session_AttendeeORQuery
+        : QueryDb<EV_Event_Session_AttendeeOR>, IReturn<QueryResponse<EV_Event_Session_AttendeeOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? EV_Event_Session_RecID { get; set; }
+        public virtual Guid[] EV_Event_Session_RecIDIn { get; set; }
+        public virtual string DB_ContactName_RecID { get; set; }
+        public virtual string DB_ContactName_RecIDStartsWith { get; set; }
+        public virtual string DB_ContactName_RecIDEndsWith { get; set; }
+        public virtual string DB_ContactName_RecIDContains { get; set; }
+        public virtual string DB_ContactName_RecIDLike { get; set; }
+        public virtual string[] DB_ContactName_RecIDBetween { get; set; }
+        public virtual string[] DB_ContactName_RecIDIn { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTime { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? SessionRegistrationDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] SessionRegistrationDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] SessionRegistrationDateTimeIn { get; set; }
+        public virtual string ConfirmationEmail_RecID { get; set; }
+        public virtual string ConfirmationEmail_RecIDStartsWith { get; set; }
+        public virtual string ConfirmationEmail_RecIDEndsWith { get; set; }
+        public virtual string ConfirmationEmail_RecIDContains { get; set; }
+        public virtual string ConfirmationEmail_RecIDLike { get; set; }
+        public virtual string[] ConfirmationEmail_RecIDBetween { get; set; }
+        public virtual string[] ConfirmationEmail_RecIDIn { get; set; }
+        public virtual string CancellationEmail_RecID { get; set; }
+        public virtual string CancellationEmail_RecIDStartsWith { get; set; }
+        public virtual string CancellationEmail_RecIDEndsWith { get; set; }
+        public virtual string CancellationEmail_RecIDContains { get; set; }
+        public virtual string CancellationEmail_RecIDLike { get; set; }
+        public virtual string[] CancellationEmail_RecIDBetween { get; set; }
+        public virtual string[] CancellationEmail_RecIDIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_Event_SessionOR
+    {
+        public EV_Event_SessionOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EV_Event))]
+        [Required]
+        public virtual Guid EV_Event_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset StartDateTime { get; set; }
+
+        public virtual string SessionEmailContent { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool IsCancelled { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_Event_SessionORQuery
+        : QueryDb<EV_Event_SessionOR>, IReturn<QueryResponse<EV_Event_SessionOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? EV_Event_RecID { get; set; }
+        public virtual Guid[] EV_Event_RecIDIn { get; set; }
+        public virtual DateTimeOffset? StartDateTime { get; set; }
+        public virtual DateTimeOffset? StartDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? StartDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? StartDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? StartDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? StartDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] StartDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] StartDateTimeIn { get; set; }
+        public virtual string SessionEmailContent { get; set; }
+        public virtual string SessionEmailContentStartsWith { get; set; }
+        public virtual string SessionEmailContentEndsWith { get; set; }
+        public virtual string SessionEmailContentContains { get; set; }
+        public virtual string SessionEmailContentLike { get; set; }
+        public virtual string[] SessionEmailContentBetween { get; set; }
+        public virtual string[] SessionEmailContentIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual bool? IsCancelled { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_EventAttendeeFilterOR
+    {
+        public EV_EventAttendeeFilterOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual string FilterName { get; set; }
+
+        public virtual string FilterDescription { get; set; }
+        public virtual string QueryText { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual int ItemNo { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_EventAttendeeFilterORQuery
+        : QueryDb<EV_EventAttendeeFilterOR>, IReturn<QueryResponse<EV_EventAttendeeFilterOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string FilterName { get; set; }
+        public virtual string FilterNameStartsWith { get; set; }
+        public virtual string FilterNameEndsWith { get; set; }
+        public virtual string FilterNameContains { get; set; }
+        public virtual string FilterNameLike { get; set; }
+        public virtual string[] FilterNameBetween { get; set; }
+        public virtual string[] FilterNameIn { get; set; }
+        public virtual string FilterDescription { get; set; }
+        public virtual string FilterDescriptionStartsWith { get; set; }
+        public virtual string FilterDescriptionEndsWith { get; set; }
+        public virtual string FilterDescriptionContains { get; set; }
+        public virtual string FilterDescriptionLike { get; set; }
+        public virtual string[] FilterDescriptionBetween { get; set; }
+        public virtual string[] FilterDescriptionIn { get; set; }
+        public virtual string QueryText { get; set; }
+        public virtual string QueryTextStartsWith { get; set; }
+        public virtual string QueryTextEndsWith { get; set; }
+        public virtual string QueryTextContains { get; set; }
+        public virtual string QueryTextLike { get; set; }
+        public virtual string[] QueryTextBetween { get; set; }
+        public virtual string[] QueryTextIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual int? ItemNo { get; set; }
+        public virtual int? ItemNoGreaterThanOrEqualTo { get; set; }
+        public virtual int? ItemNoGreaterThan { get; set; }
+        public virtual int? ItemNoLessThan { get; set; }
+        public virtual int? ItemNoLessThanOrEqualTo { get; set; }
+        public virtual int? ItemNoNotEqualTo { get; set; }
+        public virtual int[] ItemNoBetween { get; set; }
+        public virtual int[] ItemNoIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    public partial class EV_EventOR
+    {
+        public EV_EventOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual string EventNo { get; set; }
+
+        [Required]
+        public virtual string Title { get; set; }
+
+        public virtual string Summary { get; set; }
+        public virtual string Reference { get; set; }
+        [Required]
+        public virtual int SessionDurationInMinutes { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EV_EventAttendeeFilter))]
+        public virtual Guid? EV_EventAttendeeFilter_RecID { get; set; }
+
+        public virtual int? MaxAttendees { get; set; }
+        [Required]
+        public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool IsCancelled { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff))]
+        public virtual string Organiser_HR_Staff_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string InvitationEmailTemplate_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.EM_Main))]
+        public virtual string SessionCancelledEmailTemplate_RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class EV_EventORQuery
+        : QueryDb<EV_EventOR>, IReturn<QueryResponse<EV_EventOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string EventNo { get; set; }
+        public virtual string EventNoStartsWith { get; set; }
+        public virtual string EventNoEndsWith { get; set; }
+        public virtual string EventNoContains { get; set; }
+        public virtual string EventNoLike { get; set; }
+        public virtual string[] EventNoBetween { get; set; }
+        public virtual string[] EventNoIn { get; set; }
+        public virtual string Title { get; set; }
+        public virtual string TitleStartsWith { get; set; }
+        public virtual string TitleEndsWith { get; set; }
+        public virtual string TitleContains { get; set; }
+        public virtual string TitleLike { get; set; }
+        public virtual string[] TitleBetween { get; set; }
+        public virtual string[] TitleIn { get; set; }
+        public virtual string Summary { get; set; }
+        public virtual string SummaryStartsWith { get; set; }
+        public virtual string SummaryEndsWith { get; set; }
+        public virtual string SummaryContains { get; set; }
+        public virtual string SummaryLike { get; set; }
+        public virtual string[] SummaryBetween { get; set; }
+        public virtual string[] SummaryIn { get; set; }
+        public virtual string Reference { get; set; }
+        public virtual string ReferenceStartsWith { get; set; }
+        public virtual string ReferenceEndsWith { get; set; }
+        public virtual string ReferenceContains { get; set; }
+        public virtual string ReferenceLike { get; set; }
+        public virtual string[] ReferenceBetween { get; set; }
+        public virtual string[] ReferenceIn { get; set; }
+        public virtual int? SessionDurationInMinutes { get; set; }
+        public virtual int? SessionDurationInMinutesGreaterThanOrEqualTo { get; set; }
+        public virtual int? SessionDurationInMinutesGreaterThan { get; set; }
+        public virtual int? SessionDurationInMinutesLessThan { get; set; }
+        public virtual int? SessionDurationInMinutesLessThanOrEqualTo { get; set; }
+        public virtual int? SessionDurationInMinutesNotEqualTo { get; set; }
+        public virtual int[] SessionDurationInMinutesBetween { get; set; }
+        public virtual int[] SessionDurationInMinutesIn { get; set; }
+        public virtual Guid? EV_EventAttendeeFilter_RecID { get; set; }
+        public virtual Guid?[] EV_EventAttendeeFilter_RecIDIn { get; set; }
+        public virtual int? MaxAttendees { get; set; }
+        public virtual int? MaxAttendeesGreaterThanOrEqualTo { get; set; }
+        public virtual int? MaxAttendeesGreaterThan { get; set; }
+        public virtual int? MaxAttendeesLessThan { get; set; }
+        public virtual int? MaxAttendeesLessThanOrEqualTo { get; set; }
+        public virtual int? MaxAttendeesNotEqualTo { get; set; }
+        public virtual int?[] MaxAttendeesBetween { get; set; }
+        public virtual int?[] MaxAttendeesIn { get; set; }
+        public virtual bool? IsEnabled { get; set; }
+        public virtual bool? IsCancelled { get; set; }
+        public virtual string Organiser_HR_Staff_RecID { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDStartsWith { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDEndsWith { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDContains { get; set; }
+        public virtual string Organiser_HR_Staff_RecIDLike { get; set; }
+        public virtual string[] Organiser_HR_Staff_RecIDBetween { get; set; }
+        public virtual string[] Organiser_HR_Staff_RecIDIn { get; set; }
+        public virtual string InvitationEmailTemplate_RecID { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDContains { get; set; }
+        public virtual string InvitationEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] InvitationEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] InvitationEmailTemplate_RecIDIn { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecID { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDContains { get; set; }
+        public virtual string SessionAttendanceConfirmationEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] SessionAttendanceConfirmationEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] SessionAttendanceConfirmationEmailTemplate_RecIDIn { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecID { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDStartsWith { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDEndsWith { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDContains { get; set; }
+        public virtual string SessionCancelledEmailTemplate_RecIDLike { get; set; }
+        public virtual string[] SessionCancelledEmailTemplate_RecIDBetween { get; set; }
+        public virtual string[] SessionCancelledEmailTemplate_RecIDIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
         public virtual byte[] RowHash { get; set; }
     }
 
@@ -158790,6 +161026,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -158858,6 +161096,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class GL_LedgerCustomSettingsOR
@@ -159059,6 +161304,17 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual bool? UseStaffCode { get; set; }
         public virtual string Details { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_Inwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_Outwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_AdjustmentsInwards { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.TX_Main))]
+        public virtual string TX_Main_TaxID_AdjustmentsOutwards { get; set; }
     }
 
     [Route("/Queries/OR/GL_Ledger", "GET")]
@@ -159221,6 +161477,34 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string[] DetailsBetween { get; set; }
         public virtual string[] DetailsIn { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        public virtual string TX_Main_TaxID_Inwards { get; set; }
+        public virtual string TX_Main_TaxID_InwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_InwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_InwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_InwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_InwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_InwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_Outwards { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_OutwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_OutwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_OutwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwards { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsInwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsInwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsInwardsIn { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwards { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsStartsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsEndsWith { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsContains { get; set; }
+        public virtual string TX_Main_TaxID_AdjustmentsOutwardsLike { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsOutwardsBetween { get; set; }
+        public virtual string[] TX_Main_TaxID_AdjustmentsOutwardsIn { get; set; }
     }
 
     public partial class GL_MovementOR
@@ -161215,6 +163499,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -161283,6 +163569,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class HR_NotesOR
@@ -162166,6 +164459,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -162229,6 +164524,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class HR_TimesheetLineJobCostStageOR
@@ -168418,6 +170720,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -168486,6 +170790,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_DutyOR
@@ -168711,6 +171022,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string WebStore_Image_src { get; set; }
         public virtual string WebStore_Image_name { get; set; }
         public virtual string WebStore_Image_altText { get; set; }
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -168809,6 +171121,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string WebStore_Image_altTextLike { get; set; }
         public virtual string[] WebStore_Image_altTextBetween { get; set; }
         public virtual string[] WebStore_Image_altTextIn { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_LogicalOR
@@ -172739,6 +175058,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -172807,6 +175128,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_StockTakeLineCustomFieldsOR
@@ -174231,6 +176559,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -174299,6 +176629,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class IN_TransferLineCustomFieldOR
@@ -177372,6 +179709,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -177440,6 +179779,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class JB_EstimateCashBookLinesOR
@@ -180053,6 +182399,135 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual byte[] RowHash { get; set; }
     }
 
+    public partial class Peppol_ApiLogOR
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string CorrelationId { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset RequestDate { get; set; }
+
+        [Required]
+        public virtual string Method { get; set; }
+
+        [Required]
+        public virtual string Url { get; set; }
+
+        public virtual string RequestHeaders { get; set; }
+        public virtual string RequestBody { get; set; }
+        public virtual DateTimeOffset? ResponseDate { get; set; }
+        public virtual int? StatusCode { get; set; }
+        public virtual long? DurationMs { get; set; }
+        public virtual string ResponseHeaders { get; set; }
+        public virtual string ResponseBody { get; set; }
+        public virtual string ExceptionText { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class Peppol_ApiLogORQuery
+        : QueryDb<Peppol_ApiLogOR>, IReturn<QueryResponse<Peppol_ApiLogOR>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string CorrelationId { get; set; }
+        public virtual string CorrelationIdStartsWith { get; set; }
+        public virtual string CorrelationIdEndsWith { get; set; }
+        public virtual string CorrelationIdContains { get; set; }
+        public virtual string CorrelationIdLike { get; set; }
+        public virtual string[] CorrelationIdBetween { get; set; }
+        public virtual string[] CorrelationIdIn { get; set; }
+        public virtual DateTimeOffset? RequestDate { get; set; }
+        public virtual DateTimeOffset? RequestDateGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? RequestDateGreaterThan { get; set; }
+        public virtual DateTimeOffset? RequestDateLessThan { get; set; }
+        public virtual DateTimeOffset? RequestDateLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? RequestDateNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] RequestDateBetween { get; set; }
+        public virtual DateTimeOffset[] RequestDateIn { get; set; }
+        public virtual string Method { get; set; }
+        public virtual string MethodStartsWith { get; set; }
+        public virtual string MethodEndsWith { get; set; }
+        public virtual string MethodContains { get; set; }
+        public virtual string MethodLike { get; set; }
+        public virtual string[] MethodBetween { get; set; }
+        public virtual string[] MethodIn { get; set; }
+        public virtual string Url { get; set; }
+        public virtual string UrlStartsWith { get; set; }
+        public virtual string UrlEndsWith { get; set; }
+        public virtual string UrlContains { get; set; }
+        public virtual string UrlLike { get; set; }
+        public virtual string[] UrlBetween { get; set; }
+        public virtual string[] UrlIn { get; set; }
+        public virtual string RequestHeaders { get; set; }
+        public virtual string RequestHeadersStartsWith { get; set; }
+        public virtual string RequestHeadersEndsWith { get; set; }
+        public virtual string RequestHeadersContains { get; set; }
+        public virtual string RequestHeadersLike { get; set; }
+        public virtual string[] RequestHeadersBetween { get; set; }
+        public virtual string[] RequestHeadersIn { get; set; }
+        public virtual string RequestBody { get; set; }
+        public virtual string RequestBodyStartsWith { get; set; }
+        public virtual string RequestBodyEndsWith { get; set; }
+        public virtual string RequestBodyContains { get; set; }
+        public virtual string RequestBodyLike { get; set; }
+        public virtual string[] RequestBodyBetween { get; set; }
+        public virtual string[] RequestBodyIn { get; set; }
+        public virtual DateTimeOffset? ResponseDate { get; set; }
+        public virtual DateTimeOffset? ResponseDateGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? ResponseDateGreaterThan { get; set; }
+        public virtual DateTimeOffset? ResponseDateLessThan { get; set; }
+        public virtual DateTimeOffset? ResponseDateLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? ResponseDateNotEqualTo { get; set; }
+        public virtual DateTimeOffset?[] ResponseDateBetween { get; set; }
+        public virtual DateTimeOffset?[] ResponseDateIn { get; set; }
+        public virtual int? StatusCode { get; set; }
+        public virtual int? StatusCodeGreaterThanOrEqualTo { get; set; }
+        public virtual int? StatusCodeGreaterThan { get; set; }
+        public virtual int? StatusCodeLessThan { get; set; }
+        public virtual int? StatusCodeLessThanOrEqualTo { get; set; }
+        public virtual int? StatusCodeNotEqualTo { get; set; }
+        public virtual int?[] StatusCodeBetween { get; set; }
+        public virtual int?[] StatusCodeIn { get; set; }
+        public virtual long? DurationMs { get; set; }
+        public virtual long? DurationMsGreaterThanOrEqualTo { get; set; }
+        public virtual long? DurationMsGreaterThan { get; set; }
+        public virtual long? DurationMsLessThan { get; set; }
+        public virtual long? DurationMsLessThanOrEqualTo { get; set; }
+        public virtual long? DurationMsNotEqualTo { get; set; }
+        public virtual long?[] DurationMsBetween { get; set; }
+        public virtual long?[] DurationMsIn { get; set; }
+        public virtual string ResponseHeaders { get; set; }
+        public virtual string ResponseHeadersStartsWith { get; set; }
+        public virtual string ResponseHeadersEndsWith { get; set; }
+        public virtual string ResponseHeadersContains { get; set; }
+        public virtual string ResponseHeadersLike { get; set; }
+        public virtual string[] ResponseHeadersBetween { get; set; }
+        public virtual string[] ResponseHeadersIn { get; set; }
+        public virtual string ResponseBody { get; set; }
+        public virtual string ResponseBodyStartsWith { get; set; }
+        public virtual string ResponseBodyEndsWith { get; set; }
+        public virtual string ResponseBodyContains { get; set; }
+        public virtual string ResponseBodyLike { get; set; }
+        public virtual string[] ResponseBodyBetween { get; set; }
+        public virtual string[] ResponseBodyIn { get; set; }
+        public virtual string ExceptionText { get; set; }
+        public virtual string ExceptionTextStartsWith { get; set; }
+        public virtual string ExceptionTextEndsWith { get; set; }
+        public virtual string ExceptionTextContains { get; set; }
+        public virtual string ExceptionTextLike { get; set; }
+        public virtual string[] ExceptionTextBetween { get; set; }
+        public virtual string[] ExceptionTextIn { get; set; }
+    }
+
     public partial class PI_CustomSettingsOR
     {
         [Required]
@@ -180245,6 +182720,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -180313,6 +182790,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class PI_LineCustomFieldsOR
@@ -181985,6 +184469,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -182060,6 +184546,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class PO_EmailLogOR
@@ -184218,6 +186711,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -184286,6 +186781,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class QO_EmailLogOR
@@ -186173,6 +188675,9 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual bool? DefaultOpportunityReason { get; set; }
         [Required]
         public virtual bool IsEnabled { get; set; }
+
+        [Required]
+        public virtual bool VisibleInCustomerPortal { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -186228,6 +188733,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string[] NoteIn { get; set; }
         public virtual bool? DefaultOpportunityReason { get; set; }
         public virtual bool? IsEnabled { get; set; }
+        public virtual bool? VisibleInCustomerPortal { get; set; }
     }
 
     public partial class QO_PrintLogOR
@@ -186465,6 +188971,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -186533,6 +189041,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_CreditExchangeLineDetailsOR
@@ -187485,9 +190000,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         [Required]
         public virtual string RecID { get; set; }
 
-        [Required]
         public virtual string CreditNo { get; set; }
-
         public virtual string Reference { get; set; }
         [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.IN_Logical))]
         [Required]
@@ -187523,6 +190036,7 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string FX_Currency_RecID { get; set; }
     }
 
+    [Route("/Queries/OR/RA_CreditMain", "GET")]
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
     [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
     [ApiResponse(Description = "Not authorised", StatusCode = 403)]
@@ -187712,98 +190226,6 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual byte[] RowHash { get; set; }
     }
 
-    public partial class RA_DocumentsOR
-    {
-        public RA_DocumentsOR()
-        {
-            RowHash = new byte[] { };
-        }
-
-        [Required]
-        public virtual string RecID { get; set; }
-
-        public virtual string FileID { get; set; }
-        public virtual string ParentID { get; set; }
-        public virtual string Remark { get; set; }
-        public virtual string UserName { get; set; }
-        [Required]
-        public virtual DateTimeOffset LastSavedDateTime { get; set; }
-
-        public virtual string DocTypeID { get; set; }
-        [Required]
-        public virtual short ParentType { get; set; }
-
-        [Required]
-        public virtual byte[] RowHash { get; set; }
-    }
-
-    [ApiResponse(Description = "Read OK", StatusCode = 200)]
-    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
-    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
-    public partial class RA_DocumentsORQuery
-        : QueryDb<RA_DocumentsOR>, IReturn<QueryResponse<RA_DocumentsOR>>
-    {
-        public virtual string RecID { get; set; }
-        public virtual string RecIDStartsWith { get; set; }
-        public virtual string RecIDEndsWith { get; set; }
-        public virtual string RecIDContains { get; set; }
-        public virtual string RecIDLike { get; set; }
-        public virtual string[] RecIDBetween { get; set; }
-        public virtual string[] RecIDIn { get; set; }
-        public virtual string FileID { get; set; }
-        public virtual string FileIDStartsWith { get; set; }
-        public virtual string FileIDEndsWith { get; set; }
-        public virtual string FileIDContains { get; set; }
-        public virtual string FileIDLike { get; set; }
-        public virtual string[] FileIDBetween { get; set; }
-        public virtual string[] FileIDIn { get; set; }
-        public virtual string ParentID { get; set; }
-        public virtual string ParentIDStartsWith { get; set; }
-        public virtual string ParentIDEndsWith { get; set; }
-        public virtual string ParentIDContains { get; set; }
-        public virtual string ParentIDLike { get; set; }
-        public virtual string[] ParentIDBetween { get; set; }
-        public virtual string[] ParentIDIn { get; set; }
-        public virtual string Remark { get; set; }
-        public virtual string RemarkStartsWith { get; set; }
-        public virtual string RemarkEndsWith { get; set; }
-        public virtual string RemarkContains { get; set; }
-        public virtual string RemarkLike { get; set; }
-        public virtual string[] RemarkBetween { get; set; }
-        public virtual string[] RemarkIn { get; set; }
-        public virtual string UserName { get; set; }
-        public virtual string UserNameStartsWith { get; set; }
-        public virtual string UserNameEndsWith { get; set; }
-        public virtual string UserNameContains { get; set; }
-        public virtual string UserNameLike { get; set; }
-        public virtual string[] UserNameBetween { get; set; }
-        public virtual string[] UserNameIn { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
-        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
-        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
-        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
-        public virtual string DocTypeID { get; set; }
-        public virtual string DocTypeIDStartsWith { get; set; }
-        public virtual string DocTypeIDEndsWith { get; set; }
-        public virtual string DocTypeIDContains { get; set; }
-        public virtual string DocTypeIDLike { get; set; }
-        public virtual string[] DocTypeIDBetween { get; set; }
-        public virtual string[] DocTypeIDIn { get; set; }
-        public virtual short? ParentType { get; set; }
-        public virtual short? ParentTypeGreaterThanOrEqualTo { get; set; }
-        public virtual short? ParentTypeGreaterThan { get; set; }
-        public virtual short? ParentTypeLessThan { get; set; }
-        public virtual short? ParentTypeLessThanOrEqualTo { get; set; }
-        public virtual short? ParentTypeNotEqualTo { get; set; }
-        public virtual short[] ParentTypeBetween { get; set; }
-        public virtual short[] ParentTypeIn { get; set; }
-        public virtual byte[] RowHash { get; set; }
-    }
-
     public partial class RA_RequestDocumentsOR
     {
         public RA_RequestDocumentsOR()
@@ -187837,6 +190259,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -187905,6 +190329,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_RequestInOR
@@ -189093,6 +191524,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -189161,6 +191594,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RA_ShipInOR
@@ -190356,6 +192796,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -190424,6 +192866,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class RE_LineCustomFieldsOR
@@ -192064,6 +194513,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -192132,6 +194583,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SH_BookInLineCustomFieldsOR
@@ -194816,6 +197274,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -194884,6 +197344,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SH_VotiOR
@@ -196190,6 +198657,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -196258,6 +198727,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SM_EmailLogOR
@@ -199855,6 +202331,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -199923,6 +202401,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SO_EDIMainOR
@@ -200897,6 +203382,237 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual decimal? DestQuantityRequiredNotEqualTo { get; set; }
         public virtual decimal?[] DestQuantityRequiredBetween { get; set; }
         public virtual decimal?[] DestQuantityRequiredIn { get; set; }
+    }
+
+    public partial class SO_History_Peppol_Document_StatusOR
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string messageUuid { get; set; }
+
+        [Required]
+        public virtual string InvoiceHistoryID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditCreated { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditModified { get; set; }
+
+        public virtual string sender { get; set; }
+        public virtual string recipient { get; set; }
+        public virtual string accountNo { get; set; }
+        public virtual string client { get; set; }
+        public virtual string messageStatusName { get; set; }
+        public virtual string direction { get; set; }
+        public virtual string deliveryType { get; set; }
+        public virtual string documentCategoryName { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SO_History_Peppol_Document_StatusORQuery
+        : QueryDb<SO_History_Peppol_Document_StatusOR>, IReturn<QueryResponse<SO_History_Peppol_Document_StatusOR>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string messageUuid { get; set; }
+        public virtual string messageUuidStartsWith { get; set; }
+        public virtual string messageUuidEndsWith { get; set; }
+        public virtual string messageUuidContains { get; set; }
+        public virtual string messageUuidLike { get; set; }
+        public virtual string[] messageUuidBetween { get; set; }
+        public virtual string[] messageUuidIn { get; set; }
+        public virtual string InvoiceHistoryID { get; set; }
+        public virtual string InvoiceHistoryIDStartsWith { get; set; }
+        public virtual string InvoiceHistoryIDEndsWith { get; set; }
+        public virtual string InvoiceHistoryIDContains { get; set; }
+        public virtual string InvoiceHistoryIDLike { get; set; }
+        public virtual string[] InvoiceHistoryIDBetween { get; set; }
+        public virtual string[] InvoiceHistoryIDIn { get; set; }
+        public virtual DateTimeOffset? auditCreated { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditCreatedBetween { get; set; }
+        public virtual DateTimeOffset[] auditCreatedIn { get; set; }
+        public virtual DateTimeOffset? auditModified { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditModifiedBetween { get; set; }
+        public virtual DateTimeOffset[] auditModifiedIn { get; set; }
+        public virtual string sender { get; set; }
+        public virtual string senderStartsWith { get; set; }
+        public virtual string senderEndsWith { get; set; }
+        public virtual string senderContains { get; set; }
+        public virtual string senderLike { get; set; }
+        public virtual string[] senderBetween { get; set; }
+        public virtual string[] senderIn { get; set; }
+        public virtual string recipient { get; set; }
+        public virtual string recipientStartsWith { get; set; }
+        public virtual string recipientEndsWith { get; set; }
+        public virtual string recipientContains { get; set; }
+        public virtual string recipientLike { get; set; }
+        public virtual string[] recipientBetween { get; set; }
+        public virtual string[] recipientIn { get; set; }
+        public virtual string accountNo { get; set; }
+        public virtual string accountNoStartsWith { get; set; }
+        public virtual string accountNoEndsWith { get; set; }
+        public virtual string accountNoContains { get; set; }
+        public virtual string accountNoLike { get; set; }
+        public virtual string[] accountNoBetween { get; set; }
+        public virtual string[] accountNoIn { get; set; }
+        public virtual string client { get; set; }
+        public virtual string clientStartsWith { get; set; }
+        public virtual string clientEndsWith { get; set; }
+        public virtual string clientContains { get; set; }
+        public virtual string clientLike { get; set; }
+        public virtual string[] clientBetween { get; set; }
+        public virtual string[] clientIn { get; set; }
+        public virtual string messageStatusName { get; set; }
+        public virtual string messageStatusNameStartsWith { get; set; }
+        public virtual string messageStatusNameEndsWith { get; set; }
+        public virtual string messageStatusNameContains { get; set; }
+        public virtual string messageStatusNameLike { get; set; }
+        public virtual string[] messageStatusNameBetween { get; set; }
+        public virtual string[] messageStatusNameIn { get; set; }
+        public virtual string direction { get; set; }
+        public virtual string directionStartsWith { get; set; }
+        public virtual string directionEndsWith { get; set; }
+        public virtual string directionContains { get; set; }
+        public virtual string directionLike { get; set; }
+        public virtual string[] directionBetween { get; set; }
+        public virtual string[] directionIn { get; set; }
+        public virtual string deliveryType { get; set; }
+        public virtual string deliveryTypeStartsWith { get; set; }
+        public virtual string deliveryTypeEndsWith { get; set; }
+        public virtual string deliveryTypeContains { get; set; }
+        public virtual string deliveryTypeLike { get; set; }
+        public virtual string[] deliveryTypeBetween { get; set; }
+        public virtual string[] deliveryTypeIn { get; set; }
+        public virtual string documentCategoryName { get; set; }
+        public virtual string documentCategoryNameStartsWith { get; set; }
+        public virtual string documentCategoryNameEndsWith { get; set; }
+        public virtual string documentCategoryNameContains { get; set; }
+        public virtual string documentCategoryNameLike { get; set; }
+        public virtual string[] documentCategoryNameBetween { get; set; }
+        public virtual string[] documentCategoryNameIn { get; set; }
+    }
+
+    public partial class SO_History_Peppol_Invoice_Send_ValidationErrorOR
+    {
+        public virtual long Id { get; set; }
+        [Required]
+        public virtual string messageUuid { get; set; }
+
+        [Required]
+        public virtual string InvoiceHistoryID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditCreated { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset auditModified { get; set; }
+
+        public virtual string code { get; set; }
+        public virtual string description { get; set; }
+        public virtual int? validation_message_id { get; set; }
+        public virtual string location { get; set; }
+        public virtual string severity { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SO_History_Peppol_Invoice_Send_ValidationErrorORQuery
+        : QueryDb<SO_History_Peppol_Invoice_Send_ValidationErrorOR>, IReturn<QueryResponse<SO_History_Peppol_Invoice_Send_ValidationErrorOR>>
+    {
+        public virtual long? Id { get; set; }
+        public virtual long? IdGreaterThanOrEqualTo { get; set; }
+        public virtual long? IdGreaterThan { get; set; }
+        public virtual long? IdLessThan { get; set; }
+        public virtual long? IdLessThanOrEqualTo { get; set; }
+        public virtual long? IdNotEqualTo { get; set; }
+        public virtual long[] IdBetween { get; set; }
+        public virtual long[] IdIn { get; set; }
+        public virtual string messageUuid { get; set; }
+        public virtual string messageUuidStartsWith { get; set; }
+        public virtual string messageUuidEndsWith { get; set; }
+        public virtual string messageUuidContains { get; set; }
+        public virtual string messageUuidLike { get; set; }
+        public virtual string[] messageUuidBetween { get; set; }
+        public virtual string[] messageUuidIn { get; set; }
+        public virtual string InvoiceHistoryID { get; set; }
+        public virtual string InvoiceHistoryIDStartsWith { get; set; }
+        public virtual string InvoiceHistoryIDEndsWith { get; set; }
+        public virtual string InvoiceHistoryIDContains { get; set; }
+        public virtual string InvoiceHistoryIDLike { get; set; }
+        public virtual string[] InvoiceHistoryIDBetween { get; set; }
+        public virtual string[] InvoiceHistoryIDIn { get; set; }
+        public virtual DateTimeOffset? auditCreated { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThan { get; set; }
+        public virtual DateTimeOffset? auditCreatedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditCreatedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditCreatedBetween { get; set; }
+        public virtual DateTimeOffset[] auditCreatedIn { get; set; }
+        public virtual DateTimeOffset? auditModified { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedGreaterThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThan { get; set; }
+        public virtual DateTimeOffset? auditModifiedLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? auditModifiedNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] auditModifiedBetween { get; set; }
+        public virtual DateTimeOffset[] auditModifiedIn { get; set; }
+        public virtual string code { get; set; }
+        public virtual string codeStartsWith { get; set; }
+        public virtual string codeEndsWith { get; set; }
+        public virtual string codeContains { get; set; }
+        public virtual string codeLike { get; set; }
+        public virtual string[] codeBetween { get; set; }
+        public virtual string[] codeIn { get; set; }
+        public virtual string description { get; set; }
+        public virtual string descriptionStartsWith { get; set; }
+        public virtual string descriptionEndsWith { get; set; }
+        public virtual string descriptionContains { get; set; }
+        public virtual string descriptionLike { get; set; }
+        public virtual string[] descriptionBetween { get; set; }
+        public virtual string[] descriptionIn { get; set; }
+        public virtual int? validation_message_id { get; set; }
+        public virtual int? validation_message_idGreaterThanOrEqualTo { get; set; }
+        public virtual int? validation_message_idGreaterThan { get; set; }
+        public virtual int? validation_message_idLessThan { get; set; }
+        public virtual int? validation_message_idLessThanOrEqualTo { get; set; }
+        public virtual int? validation_message_idNotEqualTo { get; set; }
+        public virtual int?[] validation_message_idBetween { get; set; }
+        public virtual int?[] validation_message_idIn { get; set; }
+        public virtual string location { get; set; }
+        public virtual string locationStartsWith { get; set; }
+        public virtual string locationEndsWith { get; set; }
+        public virtual string locationContains { get; set; }
+        public virtual string locationLike { get; set; }
+        public virtual string[] locationBetween { get; set; }
+        public virtual string[] locationIn { get; set; }
+        public virtual string severity { get; set; }
+        public virtual string severityStartsWith { get; set; }
+        public virtual string severityEndsWith { get; set; }
+        public virtual string severityContains { get; set; }
+        public virtual string severityLike { get; set; }
+        public virtual string[] severityBetween { get; set; }
+        public virtual string[] severityIn { get; set; }
     }
 
     public partial class SO_HistoryCarrierOR
@@ -206606,6 +209322,103 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string[] DTOIn { get; set; }
     }
 
+    public partial class SY_CreditorImportSavedMappingSetsOR
+    {
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.HR_Staff))]
+        [Required]
+        public virtual string HR_Staff_RecID { get; set; }
+
+        [Required]
+        public virtual string Name { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_CreditorImportSavedMappingSetsORQuery
+        : QueryDb<SY_CreditorImportSavedMappingSetsOR>, IReturn<QueryResponse<SY_CreditorImportSavedMappingSetsOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual string HR_Staff_RecID { get; set; }
+        public virtual string HR_Staff_RecIDStartsWith { get; set; }
+        public virtual string HR_Staff_RecIDEndsWith { get; set; }
+        public virtual string HR_Staff_RecIDContains { get; set; }
+        public virtual string HR_Staff_RecIDLike { get; set; }
+        public virtual string[] HR_Staff_RecIDBetween { get; set; }
+        public virtual string[] HR_Staff_RecIDIn { get; set; }
+        public virtual string Name { get; set; }
+        public virtual string NameStartsWith { get; set; }
+        public virtual string NameEndsWith { get; set; }
+        public virtual string NameContains { get; set; }
+        public virtual string NameLike { get; set; }
+        public virtual string[] NameBetween { get; set; }
+        public virtual string[] NameIn { get; set; }
+    }
+
+    public partial class SY_CreditorImportSavedMappingsOR
+    {
+        public SY_CreditorImportSavedMappingsOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        [References(typeof(JiwaFinancials.Jiwa.JiwaServiceModel.Tables.SY_CreditorImportSavedMappingSets))]
+        [Required]
+        public virtual Guid SY_CreditorImportSavedMappingSets_RecID { get; set; }
+
+        public virtual string SourceColumnName { get; set; }
+        [Required]
+        public virtual string DestinationProperty { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_CreditorImportSavedMappingsORQuery
+        : QueryDb<SY_CreditorImportSavedMappingsOR>, IReturn<QueryResponse<SY_CreditorImportSavedMappingsOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual Guid? SY_CreditorImportSavedMappingSets_RecID { get; set; }
+        public virtual Guid[] SY_CreditorImportSavedMappingSets_RecIDIn { get; set; }
+        public virtual string SourceColumnName { get; set; }
+        public virtual string SourceColumnNameStartsWith { get; set; }
+        public virtual string SourceColumnNameEndsWith { get; set; }
+        public virtual string SourceColumnNameContains { get; set; }
+        public virtual string SourceColumnNameLike { get; set; }
+        public virtual string[] SourceColumnNameBetween { get; set; }
+        public virtual string[] SourceColumnNameIn { get; set; }
+        public virtual string DestinationProperty { get; set; }
+        public virtual string DestinationPropertyStartsWith { get; set; }
+        public virtual string DestinationPropertyEndsWith { get; set; }
+        public virtual string DestinationPropertyContains { get; set; }
+        public virtual string DestinationPropertyLike { get; set; }
+        public virtual string[] DestinationPropertyBetween { get; set; }
+        public virtual string[] DestinationPropertyIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
+    }
+
     public partial class SY_Custom_MaintenanceForm_TabsOR
     {
         public SY_Custom_MaintenanceForm_TabsOR()
@@ -209270,6 +212083,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -209333,6 +212148,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class SY_PluginEmbeddedReferenceOR
@@ -210714,6 +213536,81 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string ContentsLike { get; set; }
         public virtual string[] ContentsBetween { get; set; }
         public virtual string[] ContentsIn { get; set; }
+    }
+
+    public partial class SY_SearchFilterOR
+    {
+        public SY_SearchFilterOR()
+        {
+            RowHash = new byte[] { };
+        }
+
+        [Required]
+        public virtual Guid RecID { get; set; }
+
+        public virtual string QuerySetName { get; set; }
+        [Required]
+        public virtual string Name { get; set; }
+
+        [Required]
+        public virtual string FilterText { get; set; }
+
+        [Required]
+        public virtual int ItemNo { get; set; }
+
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        [Required]
+        public virtual byte[] RowHash { get; set; }
+    }
+
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class SY_SearchFilterORQuery
+        : QueryDb<SY_SearchFilterOR>, IReturn<QueryResponse<SY_SearchFilterOR>>
+    {
+        public virtual Guid? RecID { get; set; }
+        public virtual Guid[] RecIDIn { get; set; }
+        public virtual string QuerySetName { get; set; }
+        public virtual string QuerySetNameStartsWith { get; set; }
+        public virtual string QuerySetNameEndsWith { get; set; }
+        public virtual string QuerySetNameContains { get; set; }
+        public virtual string QuerySetNameLike { get; set; }
+        public virtual string[] QuerySetNameBetween { get; set; }
+        public virtual string[] QuerySetNameIn { get; set; }
+        public virtual string Name { get; set; }
+        public virtual string NameStartsWith { get; set; }
+        public virtual string NameEndsWith { get; set; }
+        public virtual string NameContains { get; set; }
+        public virtual string NameLike { get; set; }
+        public virtual string[] NameBetween { get; set; }
+        public virtual string[] NameIn { get; set; }
+        public virtual string FilterText { get; set; }
+        public virtual string FilterTextStartsWith { get; set; }
+        public virtual string FilterTextEndsWith { get; set; }
+        public virtual string FilterTextContains { get; set; }
+        public virtual string FilterTextLike { get; set; }
+        public virtual string[] FilterTextBetween { get; set; }
+        public virtual string[] FilterTextIn { get; set; }
+        public virtual int? ItemNo { get; set; }
+        public virtual int? ItemNoGreaterThanOrEqualTo { get; set; }
+        public virtual int? ItemNoGreaterThan { get; set; }
+        public virtual int? ItemNoLessThan { get; set; }
+        public virtual int? ItemNoLessThanOrEqualTo { get; set; }
+        public virtual int? ItemNoNotEqualTo { get; set; }
+        public virtual int[] ItemNoBetween { get; set; }
+        public virtual int[] ItemNoIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual byte[] RowHash { get; set; }
     }
 
     public partial class SY_SearchItemOR
@@ -212748,6 +215645,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -212816,6 +215715,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class TD_MainOR
@@ -221262,20 +224168,14 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string CreditorAccountNo { get; set; }
         public virtual string CreditorName { get; set; }
         public virtual string CreditorClassification { get; set; }
-        [Required]
         public virtual string ReceiptLineID { get; set; }
-
-        [Required]
-        public virtual int LineNumber { get; set; }
-
+        public virtual int? LineNumber { get; set; }
         public virtual string LineReference { get; set; }
         public virtual string Remark { get; set; }
         public virtual string RemitNo { get; set; }
         public virtual DateTime? LineReceiptDate { get; set; }
         public virtual DateTime? DueDate { get; set; }
-        [Required]
-        public virtual DateTimeOffset LineLastModifiedDate { get; set; }
-
+        public virtual DateTimeOffset? LineLastModifiedDate { get; set; }
         public virtual string LedgerID { get; set; }
         public virtual string LedgerAccountNo { get; set; }
         public virtual string LedgerDescription { get; set; }
@@ -221425,8 +224325,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int? LineNumberLessThan { get; set; }
         public virtual int? LineNumberLessThanOrEqualTo { get; set; }
         public virtual int? LineNumberNotEqualTo { get; set; }
-        public virtual int[] LineNumberBetween { get; set; }
-        public virtual int[] LineNumberIn { get; set; }
+        public virtual int?[] LineNumberBetween { get; set; }
+        public virtual int?[] LineNumberIn { get; set; }
         public virtual string LineReference { get; set; }
         public virtual string LineReferenceStartsWith { get; set; }
         public virtual string LineReferenceEndsWith { get; set; }
@@ -221470,8 +224370,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual DateTimeOffset? LineLastModifiedDateLessThan { get; set; }
         public virtual DateTimeOffset? LineLastModifiedDateLessThanOrEqualTo { get; set; }
         public virtual DateTimeOffset? LineLastModifiedDateNotEqualTo { get; set; }
-        public virtual DateTimeOffset[] LineLastModifiedDateBetween { get; set; }
-        public virtual DateTimeOffset[] LineLastModifiedDateIn { get; set; }
+        public virtual DateTimeOffset?[] LineLastModifiedDateBetween { get; set; }
+        public virtual DateTimeOffset?[] LineLastModifiedDateIn { get; set; }
         public virtual string LedgerID { get; set; }
         public virtual string LedgerIDStartsWith { get; set; }
         public virtual string LedgerIDEndsWith { get; set; }
@@ -226052,6 +228952,214 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual decimal? QuantityNotEqualTo { get; set; }
         public virtual decimal?[] QuantityBetween { get; set; }
         public virtual decimal?[] QuantityIn { get; set; }
+    }
+
+    public partial class v_Jiwa_Inventory_Item_List_No_SOHOR
+    {
+        public v_Jiwa_Inventory_Item_List_No_SOHOR()
+        {
+            Picture = new byte[] { };
+        }
+
+        [Required]
+        public virtual string InventoryID { get; set; }
+
+        [Required]
+        public virtual string PartNo { get; set; }
+
+        public virtual string Description { get; set; }
+        public virtual byte[] Picture { get; set; }
+        [Required]
+        public virtual string InventoryClassificationID { get; set; }
+
+        public virtual string ClassificationDescription { get; set; }
+        [Required]
+        public virtual string Category1ID { get; set; }
+
+        public virtual string Category1Description { get; set; }
+        [Required]
+        public virtual string Category2ID { get; set; }
+
+        public virtual string Category2Description { get; set; }
+        [Required]
+        public virtual string Category3ID { get; set; }
+
+        public virtual string Category3Description { get; set; }
+        [Required]
+        public virtual string Category4ID { get; set; }
+
+        public virtual string Category4Description { get; set; }
+        [Required]
+        public virtual string Category5ID { get; set; }
+
+        public virtual string Category5Description { get; set; }
+        public virtual decimal? SellPrice { get; set; }
+        public virtual decimal? RRPPrice { get; set; }
+        [Required]
+        public virtual DateTimeOffset LastSavedDateTime { get; set; }
+
+        public virtual short? QuantityDecimalPlaces { get; set; }
+        [Required]
+        public virtual short Status { get; set; }
+
+        [Required]
+        public virtual bool WebEnabled { get; set; }
+    }
+
+    [Route("/Queries/OR/InventoryItemListNoSOH", "GET")]
+    [ApiResponse(Description = "Read OK", StatusCode = 200)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    public partial class v_Jiwa_Inventory_Item_List_No_SOHORQuery
+        : QueryDb<v_Jiwa_Inventory_Item_List_No_SOHOR>, IReturn<QueryResponse<v_Jiwa_Inventory_Item_List_No_SOHOR>>
+    {
+        public virtual string InventoryID { get; set; }
+        public virtual string InventoryIDStartsWith { get; set; }
+        public virtual string InventoryIDEndsWith { get; set; }
+        public virtual string InventoryIDContains { get; set; }
+        public virtual string InventoryIDLike { get; set; }
+        public virtual string[] InventoryIDBetween { get; set; }
+        public virtual string[] InventoryIDIn { get; set; }
+        public virtual string PartNo { get; set; }
+        public virtual string PartNoStartsWith { get; set; }
+        public virtual string PartNoEndsWith { get; set; }
+        public virtual string PartNoContains { get; set; }
+        public virtual string PartNoLike { get; set; }
+        public virtual string[] PartNoBetween { get; set; }
+        public virtual string[] PartNoIn { get; set; }
+        public virtual string Description { get; set; }
+        public virtual string DescriptionStartsWith { get; set; }
+        public virtual string DescriptionEndsWith { get; set; }
+        public virtual string DescriptionContains { get; set; }
+        public virtual string DescriptionLike { get; set; }
+        public virtual string[] DescriptionBetween { get; set; }
+        public virtual string[] DescriptionIn { get; set; }
+        public virtual byte[] Picture { get; set; }
+        public virtual string InventoryClassificationID { get; set; }
+        public virtual string InventoryClassificationIDStartsWith { get; set; }
+        public virtual string InventoryClassificationIDEndsWith { get; set; }
+        public virtual string InventoryClassificationIDContains { get; set; }
+        public virtual string InventoryClassificationIDLike { get; set; }
+        public virtual string[] InventoryClassificationIDBetween { get; set; }
+        public virtual string[] InventoryClassificationIDIn { get; set; }
+        public virtual string ClassificationDescription { get; set; }
+        public virtual string ClassificationDescriptionStartsWith { get; set; }
+        public virtual string ClassificationDescriptionEndsWith { get; set; }
+        public virtual string ClassificationDescriptionContains { get; set; }
+        public virtual string ClassificationDescriptionLike { get; set; }
+        public virtual string[] ClassificationDescriptionBetween { get; set; }
+        public virtual string[] ClassificationDescriptionIn { get; set; }
+        public virtual string Category1ID { get; set; }
+        public virtual string Category1IDStartsWith { get; set; }
+        public virtual string Category1IDEndsWith { get; set; }
+        public virtual string Category1IDContains { get; set; }
+        public virtual string Category1IDLike { get; set; }
+        public virtual string[] Category1IDBetween { get; set; }
+        public virtual string[] Category1IDIn { get; set; }
+        public virtual string Category1Description { get; set; }
+        public virtual string Category1DescriptionStartsWith { get; set; }
+        public virtual string Category1DescriptionEndsWith { get; set; }
+        public virtual string Category1DescriptionContains { get; set; }
+        public virtual string Category1DescriptionLike { get; set; }
+        public virtual string[] Category1DescriptionBetween { get; set; }
+        public virtual string[] Category1DescriptionIn { get; set; }
+        public virtual string Category2ID { get; set; }
+        public virtual string Category2IDStartsWith { get; set; }
+        public virtual string Category2IDEndsWith { get; set; }
+        public virtual string Category2IDContains { get; set; }
+        public virtual string Category2IDLike { get; set; }
+        public virtual string[] Category2IDBetween { get; set; }
+        public virtual string[] Category2IDIn { get; set; }
+        public virtual string Category2Description { get; set; }
+        public virtual string Category2DescriptionStartsWith { get; set; }
+        public virtual string Category2DescriptionEndsWith { get; set; }
+        public virtual string Category2DescriptionContains { get; set; }
+        public virtual string Category2DescriptionLike { get; set; }
+        public virtual string[] Category2DescriptionBetween { get; set; }
+        public virtual string[] Category2DescriptionIn { get; set; }
+        public virtual string Category3ID { get; set; }
+        public virtual string Category3IDStartsWith { get; set; }
+        public virtual string Category3IDEndsWith { get; set; }
+        public virtual string Category3IDContains { get; set; }
+        public virtual string Category3IDLike { get; set; }
+        public virtual string[] Category3IDBetween { get; set; }
+        public virtual string[] Category3IDIn { get; set; }
+        public virtual string Category3Description { get; set; }
+        public virtual string Category3DescriptionStartsWith { get; set; }
+        public virtual string Category3DescriptionEndsWith { get; set; }
+        public virtual string Category3DescriptionContains { get; set; }
+        public virtual string Category3DescriptionLike { get; set; }
+        public virtual string[] Category3DescriptionBetween { get; set; }
+        public virtual string[] Category3DescriptionIn { get; set; }
+        public virtual string Category4ID { get; set; }
+        public virtual string Category4IDStartsWith { get; set; }
+        public virtual string Category4IDEndsWith { get; set; }
+        public virtual string Category4IDContains { get; set; }
+        public virtual string Category4IDLike { get; set; }
+        public virtual string[] Category4IDBetween { get; set; }
+        public virtual string[] Category4IDIn { get; set; }
+        public virtual string Category4Description { get; set; }
+        public virtual string Category4DescriptionStartsWith { get; set; }
+        public virtual string Category4DescriptionEndsWith { get; set; }
+        public virtual string Category4DescriptionContains { get; set; }
+        public virtual string Category4DescriptionLike { get; set; }
+        public virtual string[] Category4DescriptionBetween { get; set; }
+        public virtual string[] Category4DescriptionIn { get; set; }
+        public virtual string Category5ID { get; set; }
+        public virtual string Category5IDStartsWith { get; set; }
+        public virtual string Category5IDEndsWith { get; set; }
+        public virtual string Category5IDContains { get; set; }
+        public virtual string Category5IDLike { get; set; }
+        public virtual string[] Category5IDBetween { get; set; }
+        public virtual string[] Category5IDIn { get; set; }
+        public virtual string Category5Description { get; set; }
+        public virtual string Category5DescriptionStartsWith { get; set; }
+        public virtual string Category5DescriptionEndsWith { get; set; }
+        public virtual string Category5DescriptionContains { get; set; }
+        public virtual string Category5DescriptionLike { get; set; }
+        public virtual string[] Category5DescriptionBetween { get; set; }
+        public virtual string[] Category5DescriptionIn { get; set; }
+        public virtual decimal? SellPrice { get; set; }
+        public virtual decimal? SellPriceGreaterThanOrEqualTo { get; set; }
+        public virtual decimal? SellPriceGreaterThan { get; set; }
+        public virtual decimal? SellPriceLessThan { get; set; }
+        public virtual decimal? SellPriceLessThanOrEqualTo { get; set; }
+        public virtual decimal? SellPriceNotEqualTo { get; set; }
+        public virtual decimal?[] SellPriceBetween { get; set; }
+        public virtual decimal?[] SellPriceIn { get; set; }
+        public virtual decimal? RRPPrice { get; set; }
+        public virtual decimal? RRPPriceGreaterThanOrEqualTo { get; set; }
+        public virtual decimal? RRPPriceGreaterThan { get; set; }
+        public virtual decimal? RRPPriceLessThan { get; set; }
+        public virtual decimal? RRPPriceLessThanOrEqualTo { get; set; }
+        public virtual decimal? RRPPriceNotEqualTo { get; set; }
+        public virtual decimal?[] RRPPriceBetween { get; set; }
+        public virtual decimal?[] RRPPriceIn { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTime { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeGreaterThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThan { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeLessThanOrEqualTo { get; set; }
+        public virtual DateTimeOffset? LastSavedDateTimeNotEqualTo { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeBetween { get; set; }
+        public virtual DateTimeOffset[] LastSavedDateTimeIn { get; set; }
+        public virtual short? QuantityDecimalPlaces { get; set; }
+        public virtual short? QuantityDecimalPlacesGreaterThanOrEqualTo { get; set; }
+        public virtual short? QuantityDecimalPlacesGreaterThan { get; set; }
+        public virtual short? QuantityDecimalPlacesLessThan { get; set; }
+        public virtual short? QuantityDecimalPlacesLessThanOrEqualTo { get; set; }
+        public virtual short? QuantityDecimalPlacesNotEqualTo { get; set; }
+        public virtual short?[] QuantityDecimalPlacesBetween { get; set; }
+        public virtual short?[] QuantityDecimalPlacesIn { get; set; }
+        public virtual short? Status { get; set; }
+        public virtual short? StatusGreaterThanOrEqualTo { get; set; }
+        public virtual short? StatusGreaterThan { get; set; }
+        public virtual short? StatusLessThan { get; set; }
+        public virtual short? StatusLessThanOrEqualTo { get; set; }
+        public virtual short? StatusNotEqualTo { get; set; }
+        public virtual short[] StatusBetween { get; set; }
+        public virtual short[] StatusIn { get; set; }
+        public virtual bool? WebEnabled { get; set; }
     }
 
     public partial class v_Jiwa_Inventory_Item_ListOR
@@ -232107,6 +235215,12 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual string CurrencyShortName { get; set; }
         public virtual string CurrencyName { get; set; }
         public virtual short? DecimalPlaces { get; set; }
+        public virtual byte? OpportunityStatus { get; set; }
+        [Required]
+        public virtual string OpportunityStatusReason { get; set; }
+
+        [Required]
+        public virtual bool VisibleInCustomerPortal { get; set; }
     }
 
     [Route("/Queries/OR/SalesQuoteList", "GET")]
@@ -232562,6 +235676,22 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual short? DecimalPlacesNotEqualTo { get; set; }
         public virtual short?[] DecimalPlacesBetween { get; set; }
         public virtual short?[] DecimalPlacesIn { get; set; }
+        public virtual byte? OpportunityStatus { get; set; }
+        public virtual byte? OpportunityStatusGreaterThanOrEqualTo { get; set; }
+        public virtual byte? OpportunityStatusGreaterThan { get; set; }
+        public virtual byte? OpportunityStatusLessThan { get; set; }
+        public virtual byte? OpportunityStatusLessThanOrEqualTo { get; set; }
+        public virtual byte? OpportunityStatusNotEqualTo { get; set; }
+        public virtual byte?[] OpportunityStatusBetween { get; set; }
+        public virtual byte?[] OpportunityStatusIn { get; set; }
+        public virtual string OpportunityStatusReason { get; set; }
+        public virtual string OpportunityStatusReasonStartsWith { get; set; }
+        public virtual string OpportunityStatusReasonEndsWith { get; set; }
+        public virtual string OpportunityStatusReasonContains { get; set; }
+        public virtual string OpportunityStatusReasonLike { get; set; }
+        public virtual string[] OpportunityStatusReasonBetween { get; set; }
+        public virtual string[] OpportunityStatusReasonIn { get; set; }
+        public virtual bool? VisibleInCustomerPortal { get; set; }
     }
 
     public partial class v_Jiwa_UnprocessedQuantityByBinOR
@@ -235392,6 +238522,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -235460,6 +238592,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class WH_TransferInLineCustomSettingOR
@@ -236440,6 +239579,8 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
 
         [Required]
         public virtual byte[] RowHash { get; set; }
+
+        public virtual string ContentType { get; set; }
     }
 
     [ApiResponse(Description = "Read OK", StatusCode = 200)]
@@ -236508,6 +239649,13 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel.Tables.Or
         public virtual int[] ItemNoBetween { get; set; }
         public virtual int[] ItemNoIn { get; set; }
         public virtual byte[] RowHash { get; set; }
+        public virtual string ContentType { get; set; }
+        public virtual string ContentTypeStartsWith { get; set; }
+        public virtual string ContentTypeEndsWith { get; set; }
+        public virtual string ContentTypeContains { get; set; }
+        public virtual string ContentTypeLike { get; set; }
+        public virtual string[] ContentTypeBetween { get; set; }
+        public virtual string[] ContentTypeIn { get; set; }
     }
 
     public partial class WH_TransferOutLineCustomSettingOR
