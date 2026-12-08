@@ -40,6 +40,16 @@ namespace JiwaAPITests.SupplierReturns
             creditGetRes = await Client.GetAsync(creditGetReq);
             Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.OK));
             Assert.That(creditGetRes.CreditorRef, Is.EqualTo(creditPatchReq.CreditorRef));
+
+            // Delete the supplier return credit
+            await Client.DeleteAsync(new SupplierReturnCreditDELETERequest()
+            {
+                CreditID = creditID
+            });
+            Assert.That(LastHttpStatusCode, Is.EqualTo(System.Net.HttpStatusCode.NoContent));
+
+            // Verify the deleted credit can no longer be read
+            await AssertNotFound(() => Client.GetAsync(creditGetReq));
         }
 
         [Test]

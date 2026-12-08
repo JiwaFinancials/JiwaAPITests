@@ -1,5 +1,5 @@
 /* Options:
-Date: 2026-12-08 14:24:13
+Date: 2026-12-08 16:50:20
 Version: 6.10
 Tip: To override a DTO option, remove "//" prefix before updating
 BaseUrl: http://localhost
@@ -17670,6 +17670,17 @@ namespace JiwaFinancials.Jiwa.JiwaServiceModel
     [ApiResponse(Description = "No supplier return credit with the CreditID provided was found", StatusCode = 404)]
     public partial class SupplierReturnCreditCustomFieldValuesGETManyRequest
         : IReturn<List<CustomFieldValue>>
+    {
+        public virtual string CreditID { get; set; }
+    }
+
+    [Route("/SupplierReturns/Credit/{CreditID}", "DELETE")]
+    [ApiResponse(Description = "Deleted OK", StatusCode = 204)]
+    [ApiResponse(Description = "Not authenticated", StatusCode = 401)]
+    [ApiResponse(Description = "Not authorised", StatusCode = 403)]
+    [ApiResponse(Description = "No supplier return credit record with the CreditID provided was found", StatusCode = 404)]
+    public partial class SupplierReturnCreditDELETERequest
+        : IReturnVoid
     {
         public virtual string CreditID { get; set; }
     }
